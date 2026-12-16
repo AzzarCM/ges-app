@@ -38,8 +38,7 @@ export const Navbar = () => {
       <nav className="mx-auto flex max-w-7xl items-center justify-between lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
           <NavLink to="/" className="-m-1.5 p-1.5">
-            <span className="sr-only">Global Electric Services logo</span>
-            <img className="w-40" src={logo} alt="global-logo" />
+            <img className="w-40" src={logo} alt="Global Electric Services – Inicio" width={160} height={160} />
           </NavLink>
         </div>
         <div className="flex lg:hidden">
@@ -114,22 +113,18 @@ export const Navbar = () => {
             Contacto
           </NavLink>
         </Popover.Group>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <a href="#" className="text-sm font-semibold leading-6 text-white">
-            Log in <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
+        {/* Keeps the nav links centered on desktop (previously held a hidden "Log in" link) */}
+        <div className="hidden lg:flex lg:flex-1" aria-hidden="true" />
       </nav>
       <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
         <div className="fixed inset-0 z-10" />
         <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
           <div className="flex items-center justify-between">
             <NavLink to="/home" className="-m-1.5 p-1.5">
-              <span className="sr-only">Your Company</span>
               <img
                 className="h-20 w-auto"
                 src={logo}
-                alt="global-logo-mobile"
+                alt="Global Electric Services – Inicio"
                 onClick={() => setMobileMenuOpen(false)}
               />
             </NavLink>
@@ -191,14 +186,6 @@ export const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Contacto
-                </NavLink>
-              </div>
-              <div className="py-6">
-                <NavLink
-                  href="#"
-                  className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50 text-white"
-                >
-                  Log in
                 </NavLink>
               </div>
             </div>

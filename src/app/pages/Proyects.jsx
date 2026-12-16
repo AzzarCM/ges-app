@@ -2,6 +2,8 @@ import './css/custom_home.css'
 import { TestimonialCard } from '../components/TestimonialCard'
 import { Partners } from '../components/Partners'
 import { Footer } from '../components/Footer'
+import { Seo } from '../components/Seo'
+import { PAGE_META } from '@/lib/site'
 import {
   Carousel,
   CarouselContent,
@@ -12,30 +14,30 @@ import {
 import { cn } from '@/lib/utils'
 
 import comap1 from '../assets/img/websupervisor.png'
-import comap2 from '../assets/img/comap1.jpeg'
-import linea1 from '../assets/img/linea1.png'
-import capacitor1 from '../assets/img/capacitor.png'
-import capacitor2 from '../assets/img/capacitor2.png'
+import comap2 from '../assets/img/comap1.webp'
+import linea1 from '../assets/img/linea1.webp'
+import capacitor1 from '../assets/img/capacitor.webp'
+import capacitor2 from '../assets/img/capacitor2.webp'
 import alimentadores1 from '../assets/img/alimentadores1.png'
-import lido1 from '../assets/img/lido1.png'
-import lido2 from '../assets/img/lido2.png'
-import hilasal1 from '../assets/img/hilasal1.png'
-import hilasal2 from '../assets/img/hilasal2.png'
-import hilasal3 from '../assets/img/hilasal3.png'
-import hilasal4 from '../assets/img/hilasal4.png'
-import asamblea1 from '../assets/img/asamblea1.png'
-import asamblea2 from '../assets/img/asamblea2.png'
-import asamblea3 from '../assets/img/asamblea3.png'
-import asamblea4 from '../assets/img/asamblea4.png'
-import cabana1 from '../assets/img/cabana1.png'
-import cabana2 from '../assets/img/cabana2.png'
-import cabana3 from '../assets/img/cabana3.png'
-import cabana4 from '../assets/img/cabana4.png'
-import hospital1 from '../assets/img/hospital1.png'
-import hospital2 from '../assets/img/hospital2.png'
-import hospital3 from '../assets/img/hospital3.png'
-import hospital4 from '../assets/img/hospital4.png'
-import proyectsHeroBanner from '../assets/img/banner-2.jpg'
+import lido1 from '../assets/img/lido1.webp'
+import lido2 from '../assets/img/lido2.webp'
+import hilasal1 from '../assets/img/hilasal1.webp'
+import hilasal2 from '../assets/img/hilasal2.webp'
+import hilasal3 from '../assets/img/hilasal3.webp'
+import hilasal4 from '../assets/img/hilasal4.webp'
+import asamblea1 from '../assets/img/asamblea1.webp'
+import asamblea2 from '../assets/img/asamblea2.webp'
+import asamblea3 from '../assets/img/asamblea3.webp'
+import asamblea4 from '../assets/img/asamblea4.webp'
+import cabana1 from '../assets/img/cabana1.webp'
+import cabana2 from '../assets/img/cabana2.webp'
+import cabana3 from '../assets/img/cabana3.webp'
+import cabana4 from '../assets/img/cabana4.webp'
+import hospital1 from '../assets/img/hospital1.webp'
+import hospital2 from '../assets/img/hospital2.webp'
+import hospital3 from '../assets/img/hospital3.webp'
+import hospital4 from '../assets/img/hospital4.webp'
+import proyectsHeroBanner from '../assets/img/banner-2.webp'
 
 const projects = [
   {
@@ -46,10 +48,10 @@ const projects = [
       'Se realizo la remodelacion de la subestacion electrica y la instalacion de un generador de emergencia en el Hospital General de El Salvador',
     ],
     images: [
-      { src: hospital1, alt: 'Diseño eléctrico' },
-      { src: hospital2, alt: 'Diseño eléctrico' },
-      { src: hospital3, alt: 'Diseño eléctrico' },
-      { src: hospital4, alt: 'Diseño eléctrico' },
+      { src: hospital1, alt: 'Transformador con acometida de cables en la subestación remodelada del Hospital General de El Salvador' },
+      { src: hospital2, alt: 'Conexión de cables de media tensión al transformador de la subestación' },
+      { src: hospital3, alt: 'Técnico de GES instalando el tablero del generador de emergencia' },
+      { src: hospital4, alt: 'Técnico de GES ponchando terminales de cable con herramienta hidráulica' },
     ],
   },
   {
@@ -60,10 +62,10 @@ const projects = [
       'Se realizó el mantenimiento a la subestación y línea primaria',
     ],
     images: [
-      { src: cabana1, alt: 'Diseño eléctrico' },
-      { src: cabana2, alt: 'Diseño eléctrico' },
-      { src: cabana3, alt: 'Diseño eléctrico' },
-      { src: cabana4, alt: 'Diseño eléctrico' },
+      { src: cabana1, alt: 'Liniero de GES dando mantenimiento a la línea primaria en Ingenio La Cabaña' },
+      { src: cabana2, alt: 'Técnico revisando transformador con ventilación forzada en la subestación' },
+      { src: cabana3, alt: 'Mantenimiento de celda de media tensión en la subestación de Ingenio La Cabaña' },
+      { src: cabana4, alt: 'Estructura de subestación con seccionadores de media tensión' },
     ]
 
   },
@@ -75,10 +77,10 @@ const projects = [
       'Instalación de transferencia automatica para planta de emergecencia en la Asamblea Legislativa',
     ],
     images: [
-      { src: asamblea1, alt: 'Diseño eléctrico' },
-      { src: asamblea2, alt: 'Diseño eléctrico' },
-      { src: asamblea3, alt: 'Diseño eléctrico' },
-      { src: asamblea4, alt: 'Diseño eléctrico' },
+      { src: asamblea1, alt: 'Tablero de transferencia automática instalado en la Asamblea Legislativa' },
+      { src: asamblea2, alt: 'Interior del tablero de transferencia con interruptores y contactores' },
+      { src: asamblea3, alt: 'Controlador de la transferencia automática para planta de emergencia' },
+      { src: asamblea4, alt: 'Canalización de cables de la transferencia automática' },
     ]
   },
 
@@ -90,10 +92,10 @@ const projects = [
       'Instalacion de transferencias y cableado electrico mas de 300 metros'
     ],
     images: [
-      { src: hilasal1, alt: 'Diseño eléctrico' },
-      { src: hilasal2, alt: 'Diseño eléctrico' },
-      { src: hilasal3, alt: 'Diseño eléctrico' },
-      { src: hilasal4, alt: 'Diseño eléctrico' },
+      { src: hilasal1, alt: 'Terminales de media tensión 35 kV instalados en celda de Hilasal' },
+      { src: hilasal2, alt: 'Técnico de GES conectando terminales de media tensión 35 kV' },
+      { src: hilasal3, alt: 'Ponchado de conectores para la acometida de media tensión' },
+      { src: hilasal4, alt: 'Acometida de media tensión 35 kV terminada en celda' },
     ],
   },
   {
@@ -104,8 +106,8 @@ const projects = [
       'Se entregaron memorias de cálculo, cuadros de carga, diagramas unifilares y detalles constructivos. Se instalaron generadores de 1000 kVA',
     ],
     images: [
-      { src: lido1, alt: 'Diseño eléctrico' },
-      { src: lido2, alt: 'Diseño eléctrico' },
+      { src: lido1, alt: 'Generador de 1000 kVA instalado para respaldo de energía en Alimvasa (Lido)' },
+      { src: lido2, alt: 'Técnico de GES realizando conexiones del generador de respaldo' },
     ],
   },
   {
@@ -116,10 +118,10 @@ const projects = [
       'Se utilizó tecnología Single Gen-set Controllers de ComAp para sustituir los controles de los generadores y habilitar comunicación por internet y GSM.',
     ],
     images: [
-      { src: comap1, alt: 'Interfaz ComAp' },
-      { src: comap2, alt: 'Interfaz ComAp' },
-      { src: comap1, alt: 'Interfaz ComAp' },
-      { src: comap1, alt: 'Interfaz ComAp' },
+      { src: comap1, alt: 'Monitoreo remoto de generadores del hospital con ComAp WebSupervisor' },
+      { src: comap2, alt: 'Controlador ComAp instalado en generador de emergencia' },
+      { src: comap1, alt: 'Monitoreo remoto de generadores del hospital con ComAp WebSupervisor' },
+      { src: comap1, alt: 'Monitoreo remoto de generadores del hospital con ComAp WebSupervisor' },
     ],
   },
   {
@@ -130,10 +132,10 @@ const projects = [
       'Instalaciones según normativa nacional e internacional: línea en media tensión de 1,2 km, cinco subestaciones en delta abierta (2×37,5 kVA cada una), baja tensión y control de bombas por subestación.',
     ],
     images: [
-      { src: linea1, alt: 'Línea primaria' },
-      { src: linea1, alt: 'Línea primaria' },
-      { src: linea1, alt: 'Línea primaria' },
-      { src: linea1, alt: 'Línea primaria' },
+      { src: linea1, alt: 'Montaje de línea primaria de media tensión con grúa en Morazán' },
+      { src: linea1, alt: 'Montaje de línea primaria de media tensión con grúa en Morazán' },
+      { src: linea1, alt: 'Montaje de línea primaria de media tensión con grúa en Morazán' },
+      { src: linea1, alt: 'Montaje de línea primaria de media tensión con grúa en Morazán' },
     ],
   },
   {
@@ -144,10 +146,10 @@ const projects = [
       'Ingeniería para dimensionar subestación, conductores y protecciones; la bodega almacena medicamentos que requieren refrigeración.',
     ],
     images: [
-      { src: capacitor1, alt: 'Subestación y capacitores' },
-      { src: capacitor2, alt: 'Instalación' },
-      { src: capacitor1, alt: 'Subestación y capacitores' },
-      { src: capacitor2, alt: 'Instalación' },
+      { src: capacitor1, alt: 'Banco de capacitores para corrección del factor de potencia' },
+      { src: capacitor2, alt: 'Bodega en recinto fiscal de La Paz alimentada por la nueva subestación' },
+      { src: capacitor1, alt: 'Banco de capacitores para corrección del factor de potencia' },
+      { src: capacitor2, alt: 'Bodega en recinto fiscal de La Paz alimentada por la nueva subestación' },
     ],
   },
   {
@@ -158,10 +160,10 @@ const projects = [
       'Se entregaron memorias de cálculo, cuadros de carga, diagramas unifilares y detalles constructivos. El cliente ya nos había encargado un montaje similar en el Aeropuerto Monseñor Romero, El Salvador.',
     ],
     images: [
-      { src: alimentadores1, alt: 'Diseño eléctrico' },
-      { src: alimentadores1, alt: 'Diseño eléctrico' },
-      { src: alimentadores1, alt: 'Diseño eléctrico' },
-      { src: alimentadores1, alt: 'Diseño eléctrico' },
+      { src: alimentadores1, alt: 'Diagrama de alimentadores para cuartos fríos del Aeropuerto de San Pedro Sula' },
+      { src: alimentadores1, alt: 'Diagrama de alimentadores para cuartos fríos del Aeropuerto de San Pedro Sula' },
+      { src: alimentadores1, alt: 'Diagrama de alimentadores para cuartos fríos del Aeropuerto de San Pedro Sula' },
+      { src: alimentadores1, alt: 'Diagrama de alimentadores para cuartos fríos del Aeropuerto de San Pedro Sula' },
     ],
   }
 ]
@@ -179,6 +181,8 @@ function ProjectCarousel({ images, className }) {
               <img
                 src={src}
                 alt={alt}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -234,11 +238,13 @@ function ProjectSection({ title, paragraphs, images, reverse }) {
 export const Proyects = () => {
   return (
     <div className="bg-background text-foreground">
+      <Seo {...PAGE_META.projects} />
       <header className="relative min-h-[20rem] overflow-hidden border-b border-border/40 sm:min-h-[24rem]">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src={proyectsHeroBanner}
             alt=""
+            fetchPriority="high"
             className="h-full w-full object-cover object-center"
           />
         </div>

@@ -1,11 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-SV">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-    <title>Global Electric Services</title>
+
+    <!-- Defaults; each page overrides title/description/canonical/OG at runtime (src/app/components/Seo.jsx) -->
+    <title>Global Electric Services | Servicios eléctricos en El Salvador</title>
+    <meta name="description" content="Ingeniería, suministro, construcción y mantenimiento eléctrico en media y baja tensión en El Salvador. Plantas de emergencia, subestaciones y servicio 24/7." />
+    <meta name="theme-color" content="#fcc26c" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Global Electric Services" />
+    <meta property="og:locale" content="es_SV" />
+    <meta property="og:title" content="Global Electric Services | Servicios eléctricos en El Salvador" />
+    <meta property="og:description" content="Ingeniería, suministro, construcción y mantenimiento eléctrico en El Salvador. Servicio de emergencia 24/7." />
+    <meta property="og:image" content="https://globalelectricsv.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Técnico de Global Electric Services frente a una subestación eléctrica" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://rsms.me" crossorigin />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Electrician",
+        "@id": "https://globalelectricsv.com/#business",
+        "name": "Global Electric Services",
+        "legalName": "Global Electric Services S.A. de C.V.",
+        "alternateName": "GES",
+        "url": "https://globalelectricsv.com/",
+        "logo": "https://globalelectricsv.com/logo-512.png",
+        "image": "https://globalelectricsv.com/og-image.jpg",
+        "description": "Soluciones integrales de ingeniería, suministro, construcción y mantenimiento eléctrico en media y baja tensión. Plantas de emergencia, subestaciones, mediciones y energías renovables.",
+        "telephone": "+503 7676-5329",
+        "email": "ventas@globalelectricsv.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Final Calle San Salvador Poniente, lote #3, Colonia Quezaltepec",
+          "addressLocality": "Santa Tecla",
+          "addressRegion": "La Libertad",
+          "addressCountry": "SV"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 13.684118,
+          "longitude": -89.304686
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "areaServed": { "@type": "Country", "name": "El Salvador" },
+        "knowsAbout": [
+          "Ingeniería eléctrica",
+          "Mantenimiento de subestaciones",
+          "Plantas de emergencia",
+          "Transferencias automáticas",
+          "Media y baja tensión",
+          "Mediciones eléctricas",
+          "Termografía",
+          "Energía solar fotovoltaica"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/global-electric-services-s-a-de-c-v/"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

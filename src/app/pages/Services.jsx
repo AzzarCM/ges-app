@@ -1,27 +1,29 @@
 import './css/custom_home.css'
 import { Footer } from '../components/Footer'
+import { Seo } from '../components/Seo'
+import { PAGE_META } from '@/lib/site'
 import ingenieria1 from '../assets/img/ing1.jpg'
-import ingenieria2 from '../assets/img/ing2.jpeg'
+import ingenieria2 from '../assets/img/ing2.webp'
 import ingenieria3 from '../assets/img/ing3.png'
-import ingenieria4 from '../assets/img/ing4.jpeg'
-import suministroGeneradores from '../assets/img/planta_1.jpg'
+import ingenieria4 from '../assets/img/ing4.webp'
+import suministroGeneradores from '../assets/img/planta_1.webp'
 import suministroControladores from '../assets/img/websupervisor.png'
-import suministroIluminacion from '../assets/img/poste_1.jpg'
-import suministroMaterial from '../assets/img/tablero_1.jpg'
-import mantenimiento1 from '../assets/img/mantenimiento1.jpeg'
-import mantenimiento2 from '../assets/img/mantenimiento2.jpeg'
-import mantenimiento3 from '../assets/img/mantenimiento3.jpeg'
-import mediciones1 from '../assets/img/medidor_1.jpg'
-import mediciones2 from '../assets/img/flir_1.jpg'
-import mediciones3 from '../assets/img/medicion3.png'
-import constru1 from '../assets/img/constru1.jpeg'
-import constru2 from '../assets/img/constru2.jpeg'
-import constru3 from '../assets/img/constru3.jpeg'
-import constru4 from '../assets/img/constru4.png'
-import servicesHeroBanner from '../assets/img/cover-servicios1.jpg'
+import suministroIluminacion from '../assets/img/poste_1.webp'
+import suministroMaterial from '../assets/img/tablero_1.webp'
+import mantenimiento1 from '../assets/img/mantenimiento1.webp'
+import mantenimiento2 from '../assets/img/mantenimiento2.webp'
+import mantenimiento3 from '../assets/img/mantenimiento3.webp'
+import mediciones1 from '../assets/img/medidor_1.webp'
+import mediciones2 from '../assets/img/flir_1.webp'
+import mediciones3 from '../assets/img/medicion3.webp'
+import constru1 from '../assets/img/constru1.webp'
+import constru2 from '../assets/img/constru2.webp'
+import constru3 from '../assets/img/constru3.webp'
+import constru4 from '../assets/img/constru4.webp'
+import servicesHeroBanner from '../assets/img/cover-servicios1.webp'
 import renovables1 from '../assets/img/renovables1.webp'
 import renovables2 from '../assets/img/renovables2.jpg'
-import renovables3 from '../assets/img/renovables3.jpg'
+import renovables3 from '../assets/img/renovables3.webp'
 import renovables4 from '../assets/img/renovables4.jpg'
 
 const ingenieria = [
@@ -76,11 +78,13 @@ const energiasRenovables = [
 export const Services = () => {
   return (
     <div className="bg-background text-foreground">
+      <Seo {...PAGE_META.services} />
       <header className="relative min-h-[20rem] overflow-hidden border-b border-border/40 sm:min-h-[24rem]">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src={servicesHeroBanner}
             alt=""
+            fetchPriority="high"
             className="h-full w-full object-cover object-center"
           />
         </div>
@@ -126,22 +130,30 @@ export const Services = () => {
           <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
             <img
               src={ingenieria1}
-              alt="Ingenieria y Diseño"
+              alt="Plano de diseño eléctrico con diagrama de protecciones de un tablero"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={ingenieria2}
-              alt="Top down view of walnut card tray with embedded magnets and card groove."
+              alt="Línea de distribución eléctrica con banco de transformadores en poste"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={ingenieria3}
-              alt="Side of walnut card tray with card groove and recessed card area."
+              alt="Diagrama de control eléctrico elaborado en software de diseño CAD"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={ingenieria4}
-              alt="Walnut card tray filled with cards and card angled in dedicated groove."
+              alt="Ingenieros de GES inspeccionando una subestación unitaria"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
           </div>
@@ -150,22 +162,30 @@ export const Services = () => {
           <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
             <img
               src={suministroGeneradores}
-              alt="Instalación y equipos asociados a generación y respaldo de energía"
+              alt="Técnicos de GES inspeccionando un generador de respaldo de energía"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={suministroControladores}
-              alt="Sistemas de monitoreo y control para equipos eléctricos"
+              alt="Plataforma de monitoreo remoto de generadores ComAp WebSupervisor"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={suministroIluminacion}
-              alt="Infraestructura eléctrica e iluminación en instalaciones"
+              alt="Liniero trabajando en poste de distribución eléctrica"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={suministroMaterial}
-              alt="Tableros y material eléctrico para instalaciones"
+              alt="Técnicos instalando tableros y material eléctrico"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
           </div>
@@ -210,22 +230,30 @@ export const Services = () => {
           <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
             <img
               src="https://cuervaenergia.com/static/ed402570faa685476e42b6ae0b7a6c87/c0a1e/mantenimiento-electrico-industrial.webp"
-              alt="Walnut card tray with white powder coated steel divider and 3 punchout holes."
+              alt="Mantenimiento eléctrico industrial"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={mantenimiento1}
-              alt="Top down view of walnut card tray with embedded magnets and card groove."
+              alt="Técnico de GES dando mantenimiento a celdas de media tensión"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={mantenimiento2}
-              alt="Side of walnut card tray with card groove and recessed card area."
+              alt="Mantenimiento preventivo a planta de emergencia"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={mantenimiento3}
-              alt="Walnut card tray filled with cards and card angled in dedicated groove."
+              alt="Tablero de transferencia y celdas eléctricas en cuarto eléctrico"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
           </div>
@@ -234,22 +262,30 @@ export const Services = () => {
           <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
             <img
               src={renovables1}
-              alt="Infraestructura de generación y energía"
+              alt="Paneles solares fotovoltaicos instalados sobre techo"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={renovables2}
-              alt="Ingeniería y sistemas eléctricos"
+              alt="Planta solar fotovoltaica sobre estructuras en terreno"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={renovables3}
-              alt="Alumbrado e instalaciones exteriores"
+              alt="Inversores fotovoltaicos montados en estructura de paneles solares"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={renovables4}
-              alt="Tableros y distribución eléctrica"
+              alt="Cuarto de inversores y banco de baterías para almacenamiento de energía"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
           </div>
@@ -273,22 +309,30 @@ export const Services = () => {
           <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
             <img
               src={mediciones1}
-              alt="Walnut card tray with white powder coated steel divider and 3 punchout holes."
+              alt="Medición de corriente con pinza amperimétrica en tablero eléctrico"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={mediciones2}
-              alt="Top down view of walnut card tray with embedded magnets and card groove."
+              alt="Termografía infrarroja de un tablero eléctrico para detectar puntos calientes"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={mediciones3}
-              alt="Side of walnut card tray with card groove and recessed card area."
+              alt="Analizador de redes mostrando mediciones de variables eléctricas"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src="https://www.comercializadorainvertek.cl/wp-content/uploads/2024/07/Medicion-de-Aislacion-1.jpeg"
-              alt="Walnut card tray filled with cards and card angled in dedicated groove."
+              alt="Medición de resistencia de aislamiento"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
           </div>
@@ -332,22 +376,30 @@ export const Services = () => {
           <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
             <img
               src={constru1}
-              alt="Walnut card tray with white powder coated steel divider and 3 punchout holes."
+              alt="Cuarto eléctrico construido con estructura metálica y canalizaciones"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={constru2}
-              alt="Top down view of walnut card tray with embedded magnets and card groove."
+              alt="Canalización eléctrica y tablero instalados bajo estructura metálica"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={constru3}
-              alt="Side of walnut card tray with card groove and recessed card area."
+              alt="Tanque de combustible de 600 galones para planta de emergencia"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
             <img
               src={constru4}
-              alt="Walnut card tray filled with cards and card angled in dedicated groove."
+              alt="Celdas eléctricas y tablero de transferencia instalados"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg bg-gray-100 w-full h-full object-cover"
             />
           </div>

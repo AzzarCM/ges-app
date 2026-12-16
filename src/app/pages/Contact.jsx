@@ -5,17 +5,20 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import { faClockFour } from '@fortawesome/free-solid-svg-icons'
 import { ContactForm } from '../components/ContactForm'
 import { Footer } from '../components/Footer'
+import { Seo } from '../components/Seo'
+import { PAGE_META } from '@/lib/site'
 
 export const Contact = () => {
   return (
     <div>
+      <Seo {...PAGE_META.contact} />
       <div className="bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-4xl lg:text-center">
-            <h2 className="text-base font-semibold leading-7 text-global-main-color">Global Electric Services</h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            <p className="text-base font-semibold leading-7 text-global-main-color">Global Electric Services</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
               ¡Póngase en contacto con nuestros técnicos <span className='text-global-main-color'>expertos</span> ahora!
-            </p>
+            </h1>
             <p className="mt-6 text-lg leading-8 text-gray-600">
               ¿Busca instalaciones o reparaciones eléctricas generales o busca un servicio eléctrico profesional?
               Los expertos de confianza de GES pueden ayudarle.

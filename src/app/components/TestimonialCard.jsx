@@ -20,7 +20,7 @@ export const TestimonialCard = () => {
             <img
               className="mx-auto h-10 w-10 rounded-full"
               src={cristian}
-              alt=""
+              alt="Cristian Mundo, Gerente General"
             />
             <div className="mt-4 flex items-center justify-center space-x-3 text-base">
               <div className="font-semibold text-gray-900">Cristian Mundo</div>
