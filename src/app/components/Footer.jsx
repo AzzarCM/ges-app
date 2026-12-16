@@ -4,6 +4,7 @@ import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faLinkedinIn } from '@fortawesome/free-brands-svg-icons'
 import { faInstagram } from '@fortawesome/free-brands-svg-icons'
 import { faFacebookF } from '@fortawesome/free-brands-svg-icons'
+import logo from '../assets/svg/logo-horizontal-blanco.svg'
 
 const items = [
   { value: 'Servicios', page: '/services' },
@@ -16,6 +17,9 @@ export const Footer = () => {
   return (
     <div>
       <div className='pt-20 pb-20 bg-footer-bg-color'>
+        <NavLink to='/home' className='mx-auto mb-10 block w-fit max-w-full px-6'>
+          <img className='h-16 w-auto sm:h-20' src={logo} alt='Global Electric Services – Inicio' width={330} height={80} loading='lazy' decoding='async' />
+        </NavLink>
         <div className='grid grid-cols-2 gap-2'>
           {items.map((item) => (
             <NavLink key={item.value} to={item.page} className="text-white text-center text-xl">{item.value}

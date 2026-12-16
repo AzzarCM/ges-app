@@ -9,13 +9,13 @@ export const PAGE_META = {
     path: '/home',
     title: 'Global Electric Services | Servicios eléctricos en El Salvador',
     description:
-      'Ingeniería, suministro, construcción y mantenimiento eléctrico en media y baja tensión en El Salvador. Plantas de emergencia, subestaciones y servicio 24/7.',
+      'Soluciones eléctricas integrales en El Salvador y Centroamérica: ingeniería, media tensión y subestaciones, energía solar, plantas de emergencia y mantenimiento 24/7.',
   },
   services: {
     path: '/services',
-    title: 'Servicios eléctricos: ingeniería, mantenimiento y mediciones | GES',
+    title: 'Servicios: ingeniería, media tensión, solar y respaldo | GES',
     description:
-      'Ingeniería y diseño eléctrico, suministro de equipos, operación y mantenimiento 24/7, mediciones certificadas, construcción y energías renovables en El Salvador.',
+      'Ingeniería, media tensión y subestaciones, pruebas, energía solar, plantas de emergencia, automatización ComAp, mantenimiento y proyectos llave en mano en El Salvador y Centroamérica.',
   },
   projects: {
     path: '/proyects',

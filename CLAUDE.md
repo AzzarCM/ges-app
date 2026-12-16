@@ -26,6 +26,10 @@ There are no tests. Verify changes with `npm run build` plus a look at the page 
   with the legacy `tailwind.config.js` loaded through `@config` in `src/index.css`
 - shadcn/ui (`components.json`, components in `src/components/ui/`), Headless UI (navbar menus),
   Heroicons, Font Awesome, embla carousel (project carousels), sweetalert2 (contact form dialogs)
+- Fonts: body text uses Tailwind's default sans stack (Inter is linked in `index.html` but not applied).
+  The home hero slogan uses Archivo (variable, expanded width), self-hosted via `@fontsource-variable/archivo`.
+  The home hero (`HomeWelcome.jsx` + `custom_home.css`) draws the services as a single-line (unifilar)
+  electrical diagram: a busbar with one feeder and breaker per service, linking to `/services#...`.
 - EmailJS for the contact form, `@react-google-maps/api` for the map on the home page
 - Path alias `@/` → `src/` (configured in `vite.config.js` and `jsconfig.json`)
 - Some dependencies are installed but unused (bootstrap, scroll-carousel-react, hover-carousel,
@@ -49,6 +53,8 @@ src/app/pages/              one component per route (Home, Services, Proyects, A
 src/app/components/         page sections (Navbar, Footer, HomeWelcome, Partners, ContactForm, Seo, ...)
 src/app/assets/img|svg/     images, imported from components (Vite hashes them)
 src/lib/site.js             SITE_URL + per-page SEO titles/descriptions (PAGE_META)
+src/lib/services.js         the 8 service lines (id/anchor, title, short label, summary): drives the services page,
+                            the navbar menu and the home hero diagram
 src/components/ui/          shadcn components (button, carousel)
 ```
 
@@ -58,7 +64,7 @@ src/components/ui/          shadcn components (button, carousel)
 |---|---|---|
 | `/` | — | client-side `<Navigate to="/home">` |
 | `/home` | `Home.jsx` | |
-| `/services` | `Services.jsx` | sections have anchors `#ingenieria`, `#suministros`, `#mantenimiento`, `#energias-renovables`, `#mediciones`, `#construccion` (linked from the navbar menu) |
+| `/services` | `Services.jsx` | one section per service in `src/lib/services.js`, anchors `#ingenieria`, `#media-tension`, `#pruebas`, `#energias-renovables`, `#generacion-respaldo`, `#automatizacion`, `#mantenimiento`, `#proyectos-llave-en-mano`; old anchors `#mediciones`, `#suministros`, `#construccion` still land on the matching section (`legacyIds`) |
 | `/proyects` | `Proyects.jsx` | (sic: misspelled slug, kept because it may already be indexed) |
 | `/about` | `About.jsx` | `#team` anchor |
 | `/contact` | `Contact.jsx` | |
@@ -86,6 +92,15 @@ src/components/ui/          shadcn components (button, carousel)
   Facebook `/share/` short links, which redirect and can expire.
 - Don't add hidden text or links (e.g. white-on-white); search engines can treat it as spam.
 
+## Business content source
+
+The company's **Catálogo GES 2026** (PDF, kept by the business, not in the repo) is the reference for what GES
+offers: the 8 service lines and their contents (`src/lib/services.js` + `Services.jsx`), the clients in
+`Partners.jsx` and the brands in `LogoClouds.jsx` follow it, in the same order. Scope to state in copy and
+metadata: **El Salvador y Centroamérica**; clients: industria, comercio, servicios públicos y gobierno.
+Several services-page photos were extracted from that PDF and are low resolution (mostly 360×480); replace
+them with the original photos when available.
+
 ## Images
 
 - Photos are stored as **WebP**, max 1600 px on the long side (quality about 78). Don't commit
@@ -98,8 +113,11 @@ src/components/ui/          shadcn components (button, carousel)
 - There's no image tool in the repo. Convert with `sharp` (Node) or `cwebp`, for example:
   `sharp(input).rotate().resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true}).webp({quality:78})`.
 - Brand colors: primary `global-main-color` `#fcc26c` (hover `global-main-color-dark` `#E1B169`),
-  footer `#111827`. The logo is `src/app/assets/svg/global.svg`; `public/favicon.svg` is the same file
-  cropped to the "G" plug symbol.
+  footer `#111827`. Logos (2026-12): `src/app/assets/svg/logo-horizontal.svg` (navbar; cropped to the
+  artwork, white background removed), `logo-horizontal-blanco.svg` (same with white text, for the dark
+  footer) and `logo-principal.svg` (square, used in `TestimonialCard`;
+  `public/logo-512.png` is rendered from it for the JSON-LD `logo`). `public/favicon.svg` is the older
+  "G" plug symbol.
 
 ## Lint state
 
@@ -114,8 +132,5 @@ out with `/* eslint-disable react/prop-types */` (see `Seo.jsx`).
   non-JS crawlers and link previews only see `index.html` defaults); move to Spanish slugs
   (`/servicios`, `/proyectos`, `/nosotros`, `/contacto`) with 301s; serve home at `/` instead of
   redirecting to `/home`; return a real 404 status.
-- Services page loads two images hotlinked from third-party sites (cuervaenergia.com,
-  comercializadorainvertek.cl). Replace them with own photos.
 - Several project carousels repeat the same photo 2–4 times (`Proyects.jsx`).
-- The partner labelled "Insigne" in `Partners.jsx` shows a "QualiCons" logo; confirm with the business.
 - The JS bundle is about 670 kB (Vite warns about it); the routes could be code-split with `React.lazy`.
