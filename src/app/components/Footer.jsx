@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faLinkedinIn } from '@fortawesome/free-brands-svg-icons'
 import { faInstagram } from '@fortawesome/free-brands-svg-icons'
-import { faTiktok } from '@fortawesome/free-brands-svg-icons'
+import { faFacebookF } from '@fortawesome/free-brands-svg-icons'
 
 const items = [
   { value: 'Servicios', page: '/services' },
@@ -22,16 +22,20 @@ export const Footer = () => {
             </NavLink>))}
         </div>
         <div className='flex justify-center mt-5'>
-          <a href='https://wa.me/50376765329' target='_blank' rel='noreferrer'><FontAwesomeIcon size='2xl' color='white' icon={faWhatsapp} /></a>
-          <a href='https://www.linkedin.com/company/global-electric-services-s-a-de-c-v/' target='_blank' rel='noreferrer'>
+          <a href='https://wa.me/50376765329' target='_blank' rel='noreferrer' aria-label='WhatsApp'><FontAwesomeIcon size='2xl' color='white' icon={faWhatsapp} /></a>
+          <a href='https://www.linkedin.com/company/global-electric-services-s-a-de-c-v/' target='_blank' rel='noreferrer' aria-label='LinkedIn'>
             <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faLinkedinIn} />
           </a>
-          <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faInstagram} />
-          <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faTiktok} />
+          <a href='https://www.instagram.com/globalelectricservices_sv/' target='_blank' rel='noreferrer' aria-label='Instagram'>
+            <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faInstagram} />
+          </a>
+          <a href='https://www.facebook.com/profile.php?id=61578807099934' target='_blank' rel='noreferrer' aria-label='Facebook'>
+            <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faFacebookF} />
+          </a>
         </div>
       </div>
       <div className='bg-black'>
-        <p className='text-white text-sm text-center font-thin'>© 2023 Global Electric Services. All rights reserved.</p>
+        <p className='text-white text-sm text-center font-thin'>© {new Date().getFullYear()} Global Electric Services S.A. de C.V. Todos los derechos reservados.</p>
       </div>
     </div>
   )

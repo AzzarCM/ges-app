@@ -4,7 +4,7 @@ import {
   CheckCircleIcon,
   HandThumbUpIcon
 } from '@heroicons/react/24/outline'
-import banner2 from '../assets/img/banner-2.jpg'
+import banner2 from '../assets/img/banner-2.webp'
 
 const stats = [
   { name: 'Precios accesibles', value: '12', icon: BanknotesIcon },

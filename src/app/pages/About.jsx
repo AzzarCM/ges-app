@@ -2,19 +2,23 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCheck, faLock, faHand } from '@fortawesome/free-solid-svg-icons'
 import { TeamSection } from '../components/TeamSection'
 import { MissionVision } from '../components/MissionVision'
-import banner3 from '../assets/img/banner-3.png'
+import banner3 from '../assets/img/banner-3.webp'
 import { Footer } from '../components/Footer'
+import { Seo } from '../components/Seo'
+import { PAGE_META } from '@/lib/site'
 import { NavLink } from 'react-router-dom'
-import navidad1 from '../assets/img/eventos/navidad1.jpeg'
+import navidad1 from '../assets/img/eventos/navidad1.webp'
 
 export const About = () => {
   return (
     <div>
+      <Seo {...PAGE_META.about} />
       <div className="relative isolate min-h-[28rem] overflow-hidden px-6 pt-14 sm:min-h-[32rem] lg:px-8">
         <div className="absolute inset-0 -z-20">
           <img
             src={navidad1}
             alt=""
+            fetchPriority="high"
             className="h-full w-full object-cover object-center"
           />
         </div>
@@ -85,7 +89,7 @@ export const About = () => {
             <div className="lg:pr-4">
               <div className="lg:max-w-lg">
                 <p className="text-base font-bold leading-7 text-global-main-color">Global Electric Services S.A de C.V</p>
-                <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Como empresa</h1>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Como empresa</h2>
                 <p className="mt-6 text-xl leading-8 text-gray-700">
                   Ofrecemos Soluciones Flexibles e Integrales de Ingeniería, Suministro, Construcción,
                   incluyendo servicio de mantenimiento en media y baja tensión.
@@ -97,7 +101,9 @@ export const About = () => {
             <img
               className="w-[48rem] max-w-none rounded-xl bg-gray-900 shadow-xl ring-1 ring-gray-400/10 sm:w-[57rem]"
               src={banner3}
-              alt="banner-3"
+              alt="Equipo de Global Electric Services en sesión de capacitación"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">

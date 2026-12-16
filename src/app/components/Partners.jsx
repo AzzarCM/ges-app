@@ -1,7 +1,7 @@
 import asamblea from '../assets/img/partners/asamblea2.png'
 import cuscatlan from '../assets/img/partners/cuscatlan.svg'
 import hospitalElSalvador from '../assets/img/partners/hospital_el_salvador.png'
-import insigne from '../assets/img/partners/insigne.jpg'
+import insigne from '../assets/img/partners/insigne.webp'
 import kinetica from '../assets/img/partners/kinetica.jpg'
 import lido from '../assets/img/partners/lido.jpg'
 import mopt from '../assets/img/partners/mopt2.png'
@@ -24,12 +24,12 @@ export const Partners = () => {
   return (
     <section className="bg-gray-50 py-16 sm:py-24" aria-labelledby="partners-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <h2 id="partners-heading" className="text-center text-4xl font-semibold leading-7 text-global-main-color">
+        <p className="text-center text-4xl font-semibold leading-7 text-global-main-color">
           Confianza
-        </h2>
-        <p className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Aliados que confían en nosotros
         </p>
+        <h2 id="partners-heading" className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          Aliados que confían en nosotros
+        </h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-lg font-thin text-gray-600">
           Instituciones y empresas líderes que han elegido nuestros servicios eléctricos.
         </p>

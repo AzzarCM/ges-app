@@ -1,9 +1,12 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
+import { Seo } from '../components/Seo'
+import { PAGE_META } from '@/lib/site'
 
 export const Page404 = () => {
   return (
     <>
+      <Seo {...PAGE_META.notFound} />
       <main className="grid min-h-full place-items-center bg-white px-6 py-24 sm:py-32 lg:px-8">
         <div className="text-center">
           <p className="text-base font-semibold text-global-main-color">404</p>
