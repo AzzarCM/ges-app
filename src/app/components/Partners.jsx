@@ -1,23 +1,24 @@
 import asamblea from '../assets/img/partners/asamblea2.png'
+import canal12 from '../assets/img/partners/canal12.webp'
 import cuscatlan from '../assets/img/partners/cuscatlan.svg'
 import hospitalElSalvador from '../assets/img/partners/hospital_el_salvador.png'
-import insigne from '../assets/img/partners/insigne.webp'
-import kinetica from '../assets/img/partners/kinetica.jpg'
+import kinetika from '../assets/img/partners/kinetica.jpg'
 import lido from '../assets/img/partners/lido.jpg'
 import mopt from '../assets/img/partners/mopt2.png'
 import plazaMerliot from '../assets/img/partners/plaza-merliot.png'
 import unicomer from '../assets/img/partners/unicomer2.jpg'
 
+// Same clients and order as the "Catálogo GES 2026" (page 6, "Aliados que confían en nosotros").
 const partners = [
-  { name: 'Asamblea Legislativa', src: asamblea },
-  { name: 'Banco Cuscatlán', src: cuscatlan },
-  { name: 'Hospital El Salvador', src: hospitalElSalvador },
-  { name: 'Insigne', src: insigne },
-  { name: 'Kinética', src: kinetica },
-  { name: 'Lido', src: lido },
-  { name: 'Ministerio de Obras Públicas', src: mopt },
   { name: 'Plaza Merliot', src: plazaMerliot },
   { name: 'Unicomer', src: unicomer },
+  { name: 'Banco Cuscatlán', src: cuscatlan },
+  { name: 'Asamblea Legislativa', src: asamblea },
+  { name: 'Hospital El Salvador', src: hospitalElSalvador },
+  { name: 'Lido', src: lido },
+  { name: 'Kinetika', src: kinetika },
+  { name: 'Canal 12', src: canal12 },
+  { name: 'Ministerio de Obras Públicas', src: mopt },
 ]
 
 export const Partners = () => {

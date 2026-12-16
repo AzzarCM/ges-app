@@ -1,79 +1,231 @@
+/* eslint-disable react/prop-types -- project does not use the prop-types package */
 import './css/custom_home.css'
 import { Footer } from '../components/Footer'
 import { Seo } from '../components/Seo'
 import { PAGE_META } from '@/lib/site'
-import ingenieria1 from '../assets/img/ing1.jpg'
-import ingenieria2 from '../assets/img/ing2.webp'
-import ingenieria3 from '../assets/img/ing3.png'
-import ingenieria4 from '../assets/img/ing4.webp'
-import suministroGeneradores from '../assets/img/planta_1.webp'
-import suministroControladores from '../assets/img/websupervisor.png'
-import suministroIluminacion from '../assets/img/poste_1.webp'
-import suministroMaterial from '../assets/img/tablero_1.webp'
-import mantenimiento1 from '../assets/img/mantenimiento1.webp'
-import mantenimiento2 from '../assets/img/mantenimiento2.webp'
-import mantenimiento3 from '../assets/img/mantenimiento3.webp'
-import mediciones1 from '../assets/img/medidor_1.webp'
-import mediciones2 from '../assets/img/flir_1.webp'
-import mediciones3 from '../assets/img/medicion3.webp'
-import constru1 from '../assets/img/constru1.webp'
-import constru2 from '../assets/img/constru2.webp'
-import constru3 from '../assets/img/constru3.webp'
-import constru4 from '../assets/img/constru4.webp'
+import { SERVICES } from '@/lib/services'
 import servicesHeroBanner from '../assets/img/cover-servicios1.webp'
-import renovables1 from '../assets/img/renovables1.webp'
-import renovables2 from '../assets/img/renovables2.jpg'
-import renovables3 from '../assets/img/renovables3.webp'
-import renovables4 from '../assets/img/renovables4.jpg'
+// 01 Ingeniería y estudios especializados
+import ingDisenoPlanos from '../assets/img/ingenieria-diseno-planos.webp'
+import ingPlano from '../assets/img/ing1.jpg'
+import ingCad from '../assets/img/ing3.png'
+import ingSubestacion from '../assets/img/ing4.webp'
+// 02 Media tensión y subestaciones
+import mtEquipo from '../assets/img/servicios-media-tension-equipo.webp'
+import mtVistaAerea from '../assets/img/subestacion-vista-aerea.webp'
+import mtEstructura from '../assets/img/subestacion-estructura.webp'
+import mtLinea from '../assets/img/ing2.webp'
+// 03 Pruebas y puesta en servicio
+import pruebasTablero from '../assets/img/pruebas-tablero.webp'
+import pruebasPinza from '../assets/img/medidor_1.webp'
+import pruebasAnalizador from '../assets/img/medicion3.webp'
+import pruebasCeldas from '../assets/img/constru4.webp'
+// 04 Energía solar y sistemas híbridos
+import solarLimpieza from '../assets/img/solar-limpieza-paneles.webp'
+import solarTecho from '../assets/img/renovables1.webp'
+import solarInversores from '../assets/img/renovables3.webp'
+import solarBaterias from '../assets/img/renovables4.jpg'
+// 05 Generación de respaldo y microredes
+import respaldoInstalacion from '../assets/img/generador-instalacion.webp'
+import respaldoInspeccion from '../assets/img/planta_1.webp'
+import respaldoMantenimiento from '../assets/img/mantenimiento2.webp'
+import respaldoTanque from '../assets/img/constru3.webp'
+// 06 Automatización, control y monitoreo
+import autoCapacitores from '../assets/img/banco-capacitores.webp'
+import autoControlador from '../assets/img/comap1.webp'
+import autoTableroCapacitor from '../assets/img/capacitor.webp'
+import autoWebSupervisor from '../assets/img/websupervisor.png'
+// 07 Mantenimiento y diagnóstico
+import mantRefrigerante from '../assets/img/mantenimiento-refrigerante.webp'
+import mantTermografia from '../assets/img/flir_1.webp'
+import mantCeldas from '../assets/img/mantenimiento1.webp'
+import mantTransformador from '../assets/img/transformador-equipo.webp'
+// 08 Proyectos llave en mano y suministro
+import proyCuarto from '../assets/img/constru1.webp'
+import proyCanalizacion from '../assets/img/constru2.webp'
+import proyTableros from '../assets/img/tablero_1.webp'
+import proyPlanta from '../assets/img/planta_2.webp'
 
-const ingenieria = [
-  { name: 'Ingeniería', description: 'Aplicación de los conocimientos a la solución de los problemas y retos que enfrentan en las diferentes áreas.' },
-  { name: 'Diseño', description: 'Creación de un plano convención para la construcción de un objeto o un sistema' },
-  { name: 'Sistemas eléctricos en baja, media y alta tensión', description: 'La tensión es la diferencia de potencial eléctrico entre dos puntos' },
-  { name: 'Automatización y Control', description: 'Puedes automatizar los procesos de disponibilidad eléctrica' },
-]
+// Content follows the "Catálogo GES 2026" (services 01–08, same order and names).
+// Section ids are the anchors linked from the navbar and the home hero (see src/lib/services.js).
+const CONTENT = {
+  ingenieria: {
+    intro:
+      'Diseño, evaluación y representación técnica para que cada instalación cumpla con la normativa y con lo que su operación necesita.',
+    items: [
+      { name: 'Diseño eléctrico', description: 'Diseño de instalaciones, revisión de ingeniería y memorias de cálculo.' },
+      { name: 'Calidad de energía y auditorías', description: 'Análisis de calidad de energía y auditorías energéticas para detectar pérdidas y oportunidades de ahorro.' },
+      { name: 'Ingeniería del propietario', description: 'Representación técnica del cliente durante el diseño, la compra y la ejecución del proyecto.' },
+      { name: 'Distribuidoras y trámites OIA', description: 'Gestiones con las distribuidoras y trámites OIA para la aprobación y conexión de sus instalaciones.' },
+    ],
+    photos: [
+      { src: ingDisenoPlanos, alt: 'Ingeniero de GES revisando planos eléctricos y un diseño en computadora' },
+      { src: ingPlano, alt: 'Plano de diseño eléctrico con diagrama de protecciones de un tablero' },
+      { src: ingCad, alt: 'Diagrama de control eléctrico elaborado en software de diseño CAD' },
+      { src: ingSubestacion, alt: 'Ingenieros de GES inspeccionando una subestación unitaria' },
+    ],
+  },
+  'media-tension': {
+    intro:
+      'Instalación, montaje y puesta en servicio de redes de media tensión y subestaciones, desde obra nueva hasta ampliaciones.',
+    items: [
+      { name: 'Líneas de media tensión', description: 'Instalación de líneas, empalmes, terminales y sus pruebas.' },
+      { name: 'Celdas y transformadores', description: 'Montaje y puesta en servicio de celdas, interruptores y transformadores.' },
+      { name: 'Subestaciones', description: 'Obra nueva, ampliación y mantenimiento de subestaciones.' },
+    ],
+    photos: [
+      { src: mtEquipo, alt: 'Equipo de GES trabajando en las celdas de media tensión de una subestación' },
+      { src: mtVistaAerea, alt: 'Vista aérea de técnicos de GES junto a un transformador de potencia en una subestación' },
+      { src: mtEstructura, alt: 'Técnicos de GES sobre la estructura metálica de una subestación de media tensión' },
+      { src: mtLinea, alt: 'Línea de distribución eléctrica con banco de transformadores en poste' },
+    ],
+  },
+  pruebas: {
+    intro:
+      'Verificamos cada equipo antes de energizarlo y entregamos un informe técnico con los resultados de las pruebas.',
+    items: [
+      { name: 'Aislamiento y rigidez dieléctrica', description: 'Medición de la resistencia de aislamiento y de la rigidez dieléctrica de cables, equipos e instalaciones.' },
+      { name: 'Transformadores', description: 'Pruebas de relación de transformación (TTR) y de resistencia de devanados.' },
+      { name: 'Interruptores', description: 'Verificación y resistencia de contactos en interruptores y seccionadores.' },
+      { name: 'Protecciones y automatismos', description: 'Pruebas funcionales de protecciones, relés y automatismos.' },
+      { name: 'Commissioning', description: 'Puesta en servicio, energización controlada e informes técnicos.' },
+    ],
+    photos: [
+      { src: pruebasTablero, alt: 'Técnico de GES midiendo con pinza amperimétrica dentro de un tablero eléctrico' },
+      { src: pruebasPinza, alt: 'Medición de corriente con pinza amperimétrica en tablero eléctrico' },
+      { src: pruebasAnalizador, alt: 'Analizador de redes mostrando mediciones de variables eléctricas' },
+      { src: pruebasCeldas, alt: 'Celdas eléctricas y tablero de transferencia listos para su puesta en servicio' },
+    ],
+  },
+  'energias-renovables': {
+    intro:
+      'Sistemas fotovoltaicos diseñados para su consumo, solos o combinados con baterías y generación convencional.',
+    items: [
+      { name: 'Diseño fotovoltaico a medida', description: 'Dimensionamiento del sistema según el consumo y el espacio disponible de cada instalación.' },
+      { name: 'Sistemas híbridos', description: 'Integración de paneles solares, baterías y generación convencional.' },
+      { name: 'Almacenamiento de energía', description: 'Baterías para respaldo e independencia energética de sistemas fotovoltaicos.' },
+      { name: 'Trámites y regulación', description: 'Gestiones ante las distribuidoras, la DGHM y los organismos reguladores.' },
+    ],
+    photos: [
+      { src: solarLimpieza, alt: 'Técnicos de GES limpiando paneles solares instalados sobre un techo' },
+      { src: solarTecho, alt: 'Paneles solares fotovoltaicos instalados sobre techo' },
+      { src: solarInversores, alt: 'Inversores fotovoltaicos montados en estructura de paneles solares' },
+      { src: solarBaterias, alt: 'Cuarto de inversores y banco de baterías para almacenamiento de energía' },
+    ],
+  },
+  'generacion-respaldo': {
+    intro:
+      'Plantas de emergencia y microredes para que su operación siga funcionando cuando falla el suministro de la red.',
+    items: [
+      { name: 'Grupos electrógenos industriales', description: 'Suministro e instalación de plantas de emergencia.' },
+      { name: 'Transferencia y sincronización', description: 'Transferencias automáticas, sincronización y control de plantas.' },
+      { name: 'Microredes', description: 'Integración de generación convencional y renovable en un mismo sistema.' },
+    ],
+    photos: [
+      { src: respaldoInstalacion, alt: 'Técnicos de GES instalando un grupo electrógeno con cabina insonorizada' },
+      { src: respaldoInspeccion, alt: 'Técnicos de GES inspeccionando un generador de respaldo de energía' },
+      { src: respaldoMantenimiento, alt: 'Mantenimiento preventivo a planta de emergencia' },
+      { src: respaldoTanque, alt: 'Tanque de combustible de 600 galones para planta de emergencia' },
+    ],
+  },
+  automatizacion: {
+    intro:
+      'Control y monitoreo en tiempo real de su sistema eléctrico. Trabajamos con tecnología ComAp: controladores para grupos electrógenos, paralelismo, sincronización y microredes.',
+    items: [
+      { name: 'SCADA y monitoreo energético', description: 'Supervisión del sistema eléctrico y del consumo de energía en tiempo real.' },
+      { name: 'Automatización industrial', description: 'Automatización y control de procesos.' },
+      { name: 'Factor de potencia', description: 'Corrección del factor de potencia con bancos de capacitores.' },
+      { name: 'Controladores ComAp', description: 'Control de grupos electrógenos, paralelismo y microredes, con monitoreo remoto.' },
+    ],
+    photos: [
+      { src: autoCapacitores, alt: 'Técnico de GES midiendo un banco de capacitores para corrección del factor de potencia' },
+      { src: autoControlador, alt: 'Controlador ComAp InteliATS de una transferencia automática' },
+      { src: autoTableroCapacitor, alt: 'Tablero de control con contactores y capacitor' },
+      { src: autoWebSupervisor, alt: 'Plataforma de monitoreo remoto de generadores ComAp WebSupervisor' },
+    ],
+  },
+  mantenimiento: {
+    intro: 'Mantenimiento preventivo y correctivo, con servicio de emergencia 24/7 los 365 días del año.',
+    items: [
+      { name: 'Mantenimiento preventivo', description: 'Rutinas programadas para equipos y subestaciones que reducen fallas y alargan su vida útil.' },
+      { name: 'Mantenimiento correctivo', description: 'Reparación de fallas en sistemas industriales y restablecimiento de la operación.' },
+      { name: 'Termografía', description: 'Inspección infrarroja, sin contacto, para identificar puntos de calentamiento anormal.' },
+      { name: 'Diagnóstico de fallas', description: 'Inspección técnica especializada para encontrar el origen de una falla.' },
+    ],
+    photos: [
+      { src: mantRefrigerante, alt: 'Técnico de GES agregando refrigerante durante el mantenimiento preventivo de un equipo' },
+      { src: mantTermografia, alt: 'Termografía infrarroja de un tablero eléctrico para detectar puntos calientes' },
+      { src: mantCeldas, alt: 'Técnico de GES dando mantenimiento a celdas de media tensión' },
+      { src: mantTransformador, alt: 'Técnicos de GES trabajando en las conexiones de un transformador' },
+    ],
+  },
+  'proyectos-llave-en-mano': {
+    intro:
+      'Nos encargamos del proyecto completo, con responsabilidad técnica y comercial de principio a fin. También ejecutamos por partidas o a precios unitarios, según lo que el proyecto requiera.',
+    steps: ['Ingeniería', 'Suministro', 'Instalación', 'Integración', 'Supervisión', 'Puesta en marcha'],
+    note:
+      'Para el suministro trabajamos con fabricantes y distribuidores de marcas reconocidas, y verificamos la calidad, los tiempos de entrega, las garantías y las certificaciones de origen de cada equipo.',
+    photos: [
+      { src: proyCuarto, alt: 'Cuarto eléctrico construido con estructura metálica y canalizaciones' },
+      { src: proyCanalizacion, alt: 'Canalización eléctrica y tablero instalados bajo estructura metálica' },
+      { src: proyTableros, alt: 'Técnicos instalando tableros y material eléctrico' },
+      { src: proyPlanta, alt: 'Equipo de GES en la maniobra de instalación de una planta de emergencia' },
+    ],
+  },
+}
 
-const suministros = [
-  { name: 'Generadores', description: 'Dispositivos o máquinas capaces de producir energía de manera propia.' },
-  { name: 'Controladores', description: 'Herramientas de monitoreo y control en línea para dispositivos y accesorios' },
-  { name: 'Iluminación', description: 'Luminarias, accesorios y soluciones de alumbrado para espacios industriales, comerciales y exteriores, con eficiencia energética y normativa vigente.' },
-  { name: 'Material eléctrico', description: 'Tableros, protecciones, conductores y material eléctrico certificado para completar su instalación con calidad y trazabilidad.' },
-]
+const ServiceSection = ({ service, content, reversed }) => (
+  <section
+    id={service.id}
+    className='mx-auto grid max-w-2xl scroll-mt-4 grid-cols-1 items-center gap-x-12 gap-y-12 px-4 py-20 sm:px-6 sm:py-24 lg:max-w-7xl lg:grid-cols-2 lg:px-8'
+  >
+    {/* old anchors (before the 2026 catalog) still land on the right section */}
+    {service.legacyIds?.map((id) => (
+      <span key={id} id={id} aria-hidden='true' className='sr-only' />
+    ))}
+    <div className={reversed ? 'lg:order-2' : undefined}>
+      <h2 className='text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl'>{service.title}</h2>
+      <p className='mt-4 max-w-prose text-lg leading-relaxed text-gray-600'>{content.intro}</p>
 
-const mantenimiento = [
-  { name: 'Mantenimiento Preventivo', description: 'Revisiones y actividades programadas para reducir fallas, alargar la vida útil del equipo y mantener condiciones seguras de operación.' },
-  { name: 'Mantenimiento Predictivo', description: 'Monitoreo de tendencias y mediciones (térmicas, eléctricas, vibración) para anticipar averías y planar intervenciones sin paradas innecesarias.' },
-  { name: 'Mantenimiento Correctivo', description: 'Diagnóstico y reparación de fallas ya presentes, con restablecimiento de la operación y medidas para evitar recurrencia.' },
-]
+      {content.items && (
+        <dl className='mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2'>
+          {content.items.map((item) => (
+            <div key={item.name} className='border-t-2 border-global-main-color pt-4'>
+              <dt className='font-semibold text-gray-900'>{item.name}</dt>
+              <dd className='mt-1.5 text-sm leading-relaxed text-gray-600'>{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
-const mediciones = [
-  { name: 'Analizar comportamientos de red', description: 'Registro y evaluación de parámetros de la red eléctrica para detectar desbalances, armónicos o condiciones anómalas.' },
-  { name: 'Mediciones de transformadores', description: 'Ensayos eléctricos y de aislamiento en transformadores para verificar estado, relación de transformación y pérdidas.' },
-  { name: 'Termografías', description: 'Inspección infrarroja de equipos y conexiones para localizar puntos calientes y riesgos térmicos sin contacto.' },
-  { name: 'Aislamiento de conductores', description: 'Medición de resistencia de aislamiento en cables y bobinados para validar integridad dieléctrica.' },
-  { name: 'Mediciones de red de polarización', description: 'Verificación de la red de tierra y polarización para cumplir criterios de seguridad y continuidad de conductores de protección.' },
-  { name: 'Medición de banco de baterías', description: 'Pruebas de voltaje, resistencia interna o descarga controlada para asegurar respaldo de energía en sistemas críticos.' },
-  { name: 'Resistencia de contactos', description: 'Medición de la resistencia en contactos de interruptores, seccionadores y empalmes para detectar degradación o sobrecalentamiento.' },
-  { name: 'Mediciones de temperatura y humedad', description: 'Registro ambiental en salas eléctricas, baterías o equipos sensibles para correlacionar condiciones con el desempeño.' },
-  { name: 'Medición de Aislamiento', description: 'Ensayo con megóhmetro u otro equipo homologado para cuantificar la resistencia de aislamiento de instalaciones y equipos.' },
-  { name: 'Calidad y utilización eficiente de la energía', description: 'Estudios de factor de potencia, armónicos y perfiles de carga para mejorar la eficiencia y el cumplimiento normativo.' },
-]
+      {content.steps && (
+        <ol className='mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3'>
+          {content.steps.map((step, i) => (
+            <li key={step} className='flex items-baseline gap-2 border-t-2 border-global-main-color pt-3'>
+              <span className='text-sm font-semibold text-gray-500'>{i + 1}.</span>
+              <span className='font-semibold text-gray-900'>{step}</span>
+            </li>
+          ))}
+        </ol>
+      )}
 
-const construccion = [
-  { name: 'Llave en mano y otras modalidades', description: 'Ejecución integral o por partidas según el proyecto: contratos llave en mano, precios unitarios y esquemas a la medida del cliente.' },
-  { name: 'Ingeniería de valor', description: 'Propuestas constructivas y optimización de soluciones para alinear alcance técnico, presupuesto y plazos sin sacrificar seguridad ni normativa.' },
-  { name: 'Fortaleza electromecánica', description: 'Enfoque principal en obras y montajes eléctricos y mecánicos asociados, con criterios de diseño, instalación y puesta en servicio coordinados.' },
-  { name: 'Red de especialistas aliados', description: 'Cuando el alcance lo exige, integramos empresas y profesionales de otras disciplinas con trayectoria comprobada para cubrir el proyecto de forma conjunta.' },
-]
+      {content.note && <p className='mt-8 max-w-prose text-sm leading-relaxed text-gray-600'>{content.note}</p>}
+    </div>
 
-const energiasRenovables = [
-  { name: 'Generación distribuida', description: 'Estudios, dimensionamiento e interconexión de sistemas fotovoltaicos y respaldo para instalaciones comerciales e industriales.' },
-  { name: 'Integración a la red', description: 'Coordinación con la distribuidora, protecciones, medición y cumplimiento normativo para operación segura en paralelo con la red.' },
-  { name: 'Operación y seguimiento', description: 'Apoyo en mantenimiento, monitoreo de desempeño y optimización del recurso energético a lo largo de la vida del proyecto.' },
-  { name: 'Sistemas de monitorización', description: 'Diseño, integración y soporte para sistemas de monitorización de energía. Control detallado del rendimiento y eficiencia del sistema.' },
-  { name: 'Inversores de alta potencia', description: 'Transformacion eficiente para consumos elevados de energia.'},
-  { name: 'Sistemas de almacenamiento de energia', description: 'Baterias para independecia energetica y respaldo de sistemas fotovoltaicos.'}
-  ]
+    <div className={`grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 ${reversed ? 'lg:order-1' : ''}`}>
+      {content.photos.map((photo) => (
+        <img
+          key={photo.alt}
+          src={photo.src}
+          alt={photo.alt}
+          loading='lazy'
+          decoding='async'
+          className='aspect-square h-full w-full rounded-lg bg-gray-100 object-cover'
+        />
+      ))}
+    </div>
+  </section>
+)
 
 export const Services = () => {
   return (
@@ -93,320 +245,21 @@ export const Services = () => {
           aria-hidden="true"
         />
         <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] !text-global-main-color drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-            Servicios
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight !text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-4xl lg:text-5xl">
-            Nuestros <span className="text-global-main-color">Servicios</span>
+          <h1 className="text-3xl font-semibold tracking-tight !text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-4xl lg:text-5xl">
+            Nuestros servicios
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed !text-gray-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)] sm:text-lg">
-            Creando asociaciones a largo plazo con nuestros servicios{' '}
-            <span className="font-semibold text-global-main-color">eléctricos</span> de alta calidad para
-            necesidades residenciales y comerciales.
+            Ingeniería, energía y mantenimiento especializado para industria, comercio, servicios públicos y
+            gobierno en El Salvador y Centroamérica.
           </p>
         </div>
       </header>
       <div className="bg-white">
-        <section id='ingenieria' className="mx-auto grid max-w-2xl grid-cols-1 items-center gap-x-8 gap-y-16 px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:grid-cols-2 lg:px-8">
-          <div>
-            <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-4xl"><span className='text-global-main-color'>Ingeniería </span>y Diseño</h2>
-            <p className="mt-4 text-gray-500">
-              {`Proporcionamos servicios de ingeniería conceptual, básica y de detalle para todas sus áreas de negocios 
-              (Energía, Industria, Infraestructura, Telecomunicaciones), en las siguientes disciplinas: Eléctrica, Mecánica, 
-              Civil, Telecomunicaciones, Automatización y Control. Es por ello que se cuenta con profesionales 
-              con un alto grado de formación y alianzas con empresas especializadas, con el fin de garantizar 
-              la calidad de nuestros servicios, soluciones rentables y la satisfacción de los clientes utilizando 
-              la tecnología de medición con las aplicaciones de nuestros equipos de medición.`}
-            </p>
-            <dl className="mt-16 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-8">
-              {ingenieria.map((feature) => (
-                <div key={feature.name} className="border-t border-gray-200 pt-4">
-                  <dt className="font-medium text-gray-900">{feature.name}</dt>
-                  <dd className="mt-2 text-sm text-gray-500">{feature.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
-            <img
-              src={ingenieria1}
-              alt="Plano de diseño eléctrico con diagrama de protecciones de un tablero"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={ingenieria2}
-              alt="Línea de distribución eléctrica con banco de transformadores en poste"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={ingenieria3}
-              alt="Diagrama de control eléctrico elaborado en software de diseño CAD"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={ingenieria4}
-              alt="Ingenieros de GES inspeccionando una subestación unitaria"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-          </div>
-        </section>
-        <section id='suministros' className="flex flex-wrap-reverse mx-auto lg:grid max-w-2xl grid-cols-1 items-center gap-x-8 gap-y-16 px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:grid-cols-2 lg:px-8 ">
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
-            <img
-              src={suministroGeneradores}
-              alt="Técnicos de GES inspeccionando un generador de respaldo de energía"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={suministroControladores}
-              alt="Plataforma de monitoreo remoto de generadores ComAp WebSupervisor"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={suministroIluminacion}
-              alt="Liniero trabajando en poste de distribución eléctrica"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={suministroMaterial}
-              alt="Técnicos instalando tableros y material eléctrico"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-global-main-color sm:text-4xl">Suministros</h2>
-            <p className="mt-4 text-gray-500">
-              Tenemos alianzas tanto con fabricantes como con distribuidores de prestigiosas marcas de equipos y
-              productos que además de excelentes precios, nos mantienen al día con las tecnologías disponibles en el mercado.
-              Por otro lado, se dispone de un proceso de gestión de calidad, donde se controla y/o verifica: la calidad del bien o
-              producto, tiempos de entrega, fiabilidad del proveedor, flexibilidad de pago, garantías, certificaciones origen, etc.
-              con el principal objetivo de respaldar la inversión del cliente final.
-            </p>
-
-            <dl className="mt-16 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-8">
-              {suministros.map((feature) => (
-                <div key={feature.name} className="border-t border-gray-200 pt-4">
-                  <dt className="font-medium text-gray-900">{feature.name}</dt>
-                  <dd className="mt-2 text-sm text-gray-500">{feature.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-        <section id='mantenimiento' className="mx-auto grid max-w-2xl grid-cols-1 items-center gap-x-8 gap-y-16 px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:grid-cols-2 lg:px-8">
-          <div>
-            <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-4xl"><span className='text-global-main-color'>Operación </span>y Mantenimiento</h2>
-            <p className="mt-4 text-gray-500">
-              GES S.A. de C.V. ofrece Servicios de Mantenimiento para todas sus áreas de negocios.
-              Este servicio esta disponible bajo un esquema 24/7 los 365 días del año.
-              <br />
-              Nuestras áreas de cobertura son:
-            </p>
-            <dl className="mt-16 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-8">
-              {mantenimiento.map((feature) => (
-                <div key={feature.name} className="border-t border-gray-200 pt-4">
-                  <dt className="font-medium text-gray-900">{feature.name}</dt>
-                  <dd className="mt-2 text-sm text-gray-500">{feature.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
-            <img
-              src="https://cuervaenergia.com/static/ed402570faa685476e42b6ae0b7a6c87/c0a1e/mantenimiento-electrico-industrial.webp"
-              alt="Mantenimiento eléctrico industrial"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={mantenimiento1}
-              alt="Técnico de GES dando mantenimiento a celdas de media tensión"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={mantenimiento2}
-              alt="Mantenimiento preventivo a planta de emergencia"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={mantenimiento3}
-              alt="Tablero de transferencia y celdas eléctricas en cuarto eléctrico"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-          </div>
-        </section>
-        <section id='energias-renovables' className="flex flex-wrap-reverse mx-auto lg:grid max-w-2xl grid-cols-1 items-center gap-x-8 gap-y-16 px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:grid-cols-2 lg:px-8 ">
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
-            <img
-              src={renovables1}
-              alt="Paneles solares fotovoltaicos instalados sobre techo"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={renovables2}
-              alt="Planta solar fotovoltaica sobre estructuras en terreno"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={renovables3}
-              alt="Inversores fotovoltaicos montados en estructura de paneles solares"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={renovables4}
-              alt="Cuarto de inversores y banco de baterías para almacenamiento de energía"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-          </div>
-          <div>
-            <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-4xl"><span className='text-global-main-color'>Energías </span>renovables</h2>
-            <p className="mt-4 text-gray-500">
-              Acompañamos proyectos de energía limpia desde la conceptualización hasta la puesta en servicio,
-              alineando criterios técnicos, económicos y regulatorios para una transición energética confiable.
-            </p>
-            <dl className="mt-16 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-8">
-              {energiasRenovables.map((feature) => (
-                <div key={feature.name} className="border-t border-gray-200 pt-4">
-                  <dt className="font-medium text-gray-900">{feature.name}</dt>
-                  <dd className="mt-2 text-sm text-gray-500">{feature.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-        <section id='mediciones' className="flex flex-wrap-reverse mx-auto lg:grid max-w-2xl grid-cols-1 items-center gap-x-8 gap-y-16 px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:grid-cols-2 lg:px-8 ">
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
-            <img
-              src={mediciones1}
-              alt="Medición de corriente con pinza amperimétrica en tablero eléctrico"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={mediciones2}
-              alt="Termografía infrarroja de un tablero eléctrico para detectar puntos calientes"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={mediciones3}
-              alt="Analizador de redes mostrando mediciones de variables eléctricas"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src="https://www.comercializadorainvertek.cl/wp-content/uploads/2024/07/Medicion-de-Aislacion-1.jpeg"
-              alt="Medición de resistencia de aislamiento"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-global-main-color sm:text-4xl">Mediciones</h2>
-            <p className="mt-4 text-gray-500">
-              Realizamos mediciones de variables eléctricas con equipo certificado de primera categoría. 
-              Todas las mediciones son realizadas bajo estándares internacionales. 
-              Algunos de los servicios que ofrecemos son los siguientes:
-            </p>
-
-            <dl className="mt-16 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-8">
-              {mediciones.map((feature) => (
-                <div key={feature.name} className="border-t border-gray-200 pt-4">
-                  <dt className="font-medium text-gray-900">{feature.name}</dt>
-                  <dd className="mt-2 text-sm text-gray-500">{feature.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-        <section id='construccion' className="mx-auto grid max-w-2xl grid-cols-1 items-center gap-x-8 gap-y-16 px-4 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:grid-cols-2 lg:px-8">
-          <div>
-            <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-4xl">Construcción</h2>
-            <p className="mt-4 text-gray-500">
-              Ofrecemos soluciones flexibles e integrales bajo una amplia modalidad de formas, incluyendo &quot;Llave en Mano&quot;, 
-              precios unitarios y otros, de acuerdo a la preferencia del cliente. Experiencia que se comparte con nuestros 
-              clientes a través de la ingeniería de valor. Siendo nuestra fortaleza el área electromecánica, 
-              cuando el proyecto lo demanda incorporamos a nuestro equipo, empresas y/o profesionales especialistas de reconocido 
-              prestigio y honestidad y responsabilidad por la seguridad, calidad, costos y tiempo de entrega.
-            </p>
-            <dl className="mt-16 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-8">
-              {construccion.map((feature) => (
-                <div key={feature.name} className="border-t border-gray-200 pt-4">
-                  <dt className="font-medium text-gray-900">{feature.name}</dt>
-                  <dd className="mt-2 text-sm text-gray-500">{feature.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 lg:gap-8">
-            <img
-              src={constru1}
-              alt="Cuarto eléctrico construido con estructura metálica y canalizaciones"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={constru2}
-              alt="Canalización eléctrica y tablero instalados bajo estructura metálica"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={constru3}
-              alt="Tanque de combustible de 600 galones para planta de emergencia"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-            <img
-              src={constru4}
-              alt="Celdas eléctricas y tablero de transferencia instalados"
-              loading="lazy"
-              decoding="async"
-              className="rounded-lg bg-gray-100 w-full h-full object-cover"
-            />
-          </div>
-        </section>
+        {SERVICES.map((service, i) => (
+          <ServiceSection key={service.id} service={service} content={CONTENT[service.id]} reversed={i % 2 === 1} />
+        ))}
       </div>
       <Footer/>
     </div>
-
   )
 }

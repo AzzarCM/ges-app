@@ -2,27 +2,40 @@ import { Fragment, useState } from 'react'
 import { Dialog, Disclosure, Popover, Transition } from '@headlessui/react'
 import { NavLink } from 'react-router-dom'
 import {
-  ArrowPathIcon,
   Bars3Icon,
-  CursorArrowRaysIcon,
-  SquaresPlusIcon,
+  Battery100Icon,
+  BoltIcon,
+  ClipboardDocumentCheckIcon,
+  CpuChipIcon,
+  KeyIcon,
+  PencilSquareIcon,
   SunIcon,
-  XMarkIcon,
-  ClockIcon
+  WrenchScrewdriverIcon,
+  XMarkIcon
 } from '@heroicons/react/24/outline'
 import { ChevronDownIcon, PhoneIcon, PlayCircleIcon } from '@heroicons/react/20/solid'
-import logo from '../assets/svg/global.svg'
+import logo from '../assets/svg/logo-horizontal.svg'
+import { SERVICES } from '@/lib/services'
 
-const products = [
-  { name: 'Ingenieria y Diseño', description: 'Proporcionamos servicios de ingeniería conceptual, básica y de detalle', href: '/services/#ingenieria', icon: ClockIcon },
-  { name: 'Suministros', description: 'Tenemos alianzas tanto con fabricantes como con distribuidores', href: '/services/#suministros', icon: CursorArrowRaysIcon },
-  { name: 'Operación y Mantenimiento', description: 'Servicios de Mantenimiento para todas sus áreas de negocios. ', href: '/services/#mantenimiento', icon: SquaresPlusIcon },
-  { name: 'Mediciones', description: 'Realizamos mediciones de variables eléctricas con equipo certificado de primera categoría', href: '/services/#mediciones', icon: SquaresPlusIcon },
-  { name: 'Construcción', description: 'Ofrecemos soluciones flexibles', href: '/services/#construccion', icon: ArrowPathIcon },
-  { name: 'Energías renovables', description: 'Diseño, integración y soporte para sistemas solares y otras fuentes limpias', href: '/services/#energias-renovables', icon: SunIcon },
-]
+const icons = {
+  ingenieria: PencilSquareIcon,
+  'media-tension': BoltIcon,
+  pruebas: ClipboardDocumentCheckIcon,
+  'energias-renovables': SunIcon,
+  'generacion-respaldo': Battery100Icon,
+  automatizacion: CpuChipIcon,
+  mantenimiento: WrenchScrewdriverIcon,
+  'proyectos-llave-en-mano': KeyIcon,
+}
+
+const products = SERVICES.map((service) => ({
+  name: service.title,
+  description: service.summary,
+  href: `/services#${service.id}`,
+  icon: icons[service.id],
+}))
 const callsToAction = [
-  { name: 'Cotizacion', href: '/contact', icon: PlayCircleIcon },
+  { name: 'Cotización', href: '/contact', icon: PlayCircleIcon },
   { name: 'Emergencias 24/7', href: 'https://wa.me/50376765329', icon: PhoneIcon },
 ]
 
@@ -38,7 +51,7 @@ export const Navbar = () => {
       <nav className="mx-auto flex max-w-7xl items-center justify-between lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
           <NavLink to="/" className="-m-1.5 p-1.5">
-            <img className="w-40" src={logo} alt="Global Electric Services – Inicio" width={160} height={160} />
+            <img className="h-14 w-auto sm:h-16 my-3" src={logo} alt="Global Electric Services – Inicio" width={264} height={64} />
           </NavLink>
         </div>
         <div className="flex lg:hidden">
@@ -67,12 +80,12 @@ export const Navbar = () => {
               leaveFrom="opacity-100 translate-y-0"
               leaveTo="opacity-0 translate-y-1"
             >
-              <Popover.Panel className="absolute -left-8 top-full z-10 mt-3 w-screen max-w-md overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5">
-                <div className="p-4">
+              <Popover.Panel className="absolute -left-8 top-full z-10 mt-3 w-screen max-w-2xl overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5">
+                <div className="grid grid-cols-2 gap-x-2 p-4">
                   {products.map((item) => (
                     <div
                       key={item.name}
-                      className="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm leading-6 hover:bg-gray-50"
+                      className="group relative flex items-start gap-x-4 rounded-lg p-3 text-sm leading-6 hover:bg-gray-50"
                     >
                       <div className="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
                         <item.icon className="h-6 w-6 text-gray-600 group-hover:text-global-main-color" aria-hidden="true" />
@@ -82,7 +95,7 @@ export const Navbar = () => {
                           {item.name}
                           <span className="absolute inset-0" />
                         </a>
-                        <p className="mt-1 text-gray-600">{item.description}</p>
+                        <p className="mt-0.5 leading-5 text-gray-600">{item.description}</p>
                       </div>
                     </div>
                   ))}
@@ -122,7 +135,7 @@ export const Navbar = () => {
           <div className="flex items-center justify-between">
             <NavLink to="/home" className="-m-1.5 p-1.5">
               <img
-                className="h-20 w-auto"
+                className="h-12 w-auto"
                 src={logo}
                 alt="Global Electric Services – Inicio"
                 onClick={() => setMobileMenuOpen(false)}
