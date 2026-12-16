@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faLinkedinIn } from '@fortawesome/free-brands-svg-icons'
 import { faInstagram } from '@fortawesome/free-brands-svg-icons'
-import { faTiktok } from '@fortawesome/free-brands-svg-icons'
+import { faFacebookF } from '@fortawesome/free-brands-svg-icons'
 
 const items = [
   { value: 'Servicios', page: '/services' },
@@ -26,8 +26,12 @@ export const Footer = () => {
           <a href='https://www.linkedin.com/company/global-electric-services-s-a-de-c-v/' target='_blank' rel='noreferrer' aria-label='LinkedIn'>
             <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faLinkedinIn} />
           </a>
-          <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faInstagram} />
-          <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faTiktok} />
+          <a href='https://www.instagram.com/globalelectricservices_sv/' target='_blank' rel='noreferrer' aria-label='Instagram'>
+            <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faInstagram} />
+          </a>
+          <a href='https://www.facebook.com/profile.php?id=61578807099934' target='_blank' rel='noreferrer' aria-label='Facebook'>
+            <FontAwesomeIcon className='pl-5' size='2xl' color='white' icon={faFacebookF} />
+          </a>
         </div>
       </div>
       <div className='bg-black'>

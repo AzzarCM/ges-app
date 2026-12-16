@@ -81,6 +81,9 @@ src/components/ui/          shadcn components (button, carousel)
   `aria-hidden` photo grid on the home page, duplicated marquee logos).
 - Business details (address, phones, hours) appear in both `Contact.jsx` and the JSON-LD in
   `index.html`; keep them consistent (and consistent with the Google Business Profile).
+- Social profiles (WhatsApp, LinkedIn, Instagram, Facebook) are linked in `Footer.jsx` and listed in the
+  JSON-LD `sameAs` in `index.html`; update both. Use clean profile URLs: no tracking parameters, and not
+  Facebook `/share/` short links, which redirect and can expire.
 - Don't add hidden text or links (e.g. white-on-white); search engines can treat it as spam.
 
 ## Images
@@ -111,7 +114,6 @@ out with `/* eslint-disable react/prop-types */` (see `Seo.jsx`).
   non-JS crawlers and link previews only see `index.html` defaults); move to Spanish slugs
   (`/servicios`, `/proyectos`, `/nosotros`, `/contacto`) with 301s; serve home at `/` instead of
   redirecting to `/home`; return a real 404 status.
-- Footer Instagram and TikTok icons have no links yet (waiting for profile URLs).
 - Services page loads two images hotlinked from third-party sites (cuervaenergia.com,
   comercializadorainvertek.cl). Replace them with own photos.
 - Several project carousels repeat the same photo 2–4 times (`Proyects.jsx`).
