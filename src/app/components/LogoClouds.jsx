@@ -19,12 +19,12 @@ const brands = [
 
 export const LogoClouds = () => {
   return (
-    <div className="bg-white py-24 sm:py-32">
+    <div className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <h2 className="text-center text-3xl font-thin leading-8 text-gray-900">
-          Trabajamos con las mejores marcas mundiales de equipos eléctricos.
+        <h2 className="ges-h2 max-w-3xl text-footer-bg-color">
+          Trabajamos con las mejores marcas mundiales de equipos eléctricos
         </h2>
-        <ul className="mx-auto mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-10">
+        <ul className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-10">
           {brands.map((brand) => (
             <li key={brand.name}>
               <img

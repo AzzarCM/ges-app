@@ -6,6 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -30,7 +31,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-sm: 2px;
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
@@ -122,5 +123,84 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ---------- GES shared styles ---------- */
+@layer base {
+  html {
+    /* anchors stop below the sticky navbar */
+    scroll-padding-top: 6.5rem;
+  }
+}
+
+@layer components {
+  /* Headings: Archivo expanded, same family as the body text at normal width */
+  .ges-display {
+    font-stretch: 115%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .ges-h2 {
+    font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.12;
+    font-stretch: 115%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .ges-btn {
+    display: inline-block;
+    border-radius: 2px;
+    background: #fcc26c;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    color: #111827;
+    transition: background-color 150ms ease;
+  }
+
+  .ges-btn:hover {
+    background: #e1b169;
+  }
+
+  /* Text link on white: amber alone is too light to read, so it is only the underline */
+  .ges-link {
+    color: #111827;
+    text-decoration: underline;
+    text-decoration-color: #fcc26c;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .ges-link:hover {
+    text-decoration-color: #111827;
+  }
+
+  .ges-focus:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 3px;
+  }
+
+  .ges-on-dark .ges-focus:focus-visible {
+    outline-color: #fcc26c;
+  }
+
+  .ges-input {
+    display: block;
+    width: 100%;
+    border: 1px solid #9ca3af;
+    border-radius: 2px;
+    background: #fff;
+    padding: 0.625rem 0.875rem;
+    color: #111827;
+  }
+
+  .ges-input:focus {
+    border-color: #111827;
+    outline: 2px solid #fcc26c;
+    outline-offset: 0;
   }
 }

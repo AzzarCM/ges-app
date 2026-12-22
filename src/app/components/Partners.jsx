@@ -23,60 +23,27 @@ const partners = [
 
 export const Partners = () => {
   return (
-    <section className="bg-gray-50 py-16 sm:py-24" aria-labelledby="partners-heading">
+    <section className="border-t border-gray-200 bg-white py-20 sm:py-24" aria-labelledby="partners-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <p className="text-center text-4xl font-semibold leading-7 text-global-main-color">
-          Confianza
-        </p>
-        <h2 id="partners-heading" className="mx-auto mt-2 max-w-2xl text-center text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <h2 id="partners-heading" className="ges-h2 text-footer-bg-color">
           Aliados que confían en nosotros
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-lg font-thin text-gray-600">
+        <p className="mt-4 max-w-2xl text-lg text-gray-600">
           Instituciones y empresas líderes que han elegido nuestros servicios eléctricos.
         </p>
-      </div>
-      <div className="relative mt-12 w-full overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-gray-50 to-transparent sm:w-20"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-gray-50 to-transparent sm:w-20"
-          aria-hidden="true"
-        />
-        <div
-          className="flex w-max motion-reduce:animate-none animate-partners-marquee hover:[animation-play-state:paused]"
-          role="presentation"
-        >
-          <ul className="flex shrink-0 list-none items-center gap-x-14 sm:gap-x-20">
-            {partners.map(({ name, src }) => (
-              <li key={name} className="flex shrink-0 items-center justify-center">
-                <img
-                  src={src}
-                  alt={`Logo ${name}`}
-                  className="max-h-12 w-[140px] object-contain opacity-90 sm:max-h-14 sm:w-[160px]"
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                />
-              </li>
-            ))}
-          </ul>
-          <ul className="flex shrink-0 list-none items-center gap-x-14 sm:gap-x-20" aria-hidden="true">
-            {partners.map(({ name, src }) => (
-              <li key={`dup-${name}`} className="flex shrink-0 items-center justify-center">
-                <img
-                  src={src}
-                  alt=""
-                  className="max-h-12 w-[140px] object-contain opacity-90 sm:max-h-14 sm:w-[160px]"
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-12 grid grid-cols-3 items-center gap-x-6 gap-y-10 sm:gap-x-12 lg:grid-cols-5 lg:gap-y-14">
+          {partners.map(({ name, src }) => (
+            <li key={name}>
+              <img
+                src={src}
+                alt={`Logo ${name}`}
+                className="h-12 w-full object-contain sm:h-16"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

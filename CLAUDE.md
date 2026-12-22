@@ -26,10 +26,10 @@ There are no tests. Verify changes with `npm run build` plus a look at the page 
   with the legacy `tailwind.config.js` loaded through `@config` in `src/index.css`
 - shadcn/ui (`components.json`, components in `src/components/ui/`), Headless UI (navbar menus),
   Heroicons, Font Awesome, embla carousel (project carousels), sweetalert2 (contact form dialogs)
-- Fonts: body text uses Tailwind's default sans stack (Inter is linked in `index.html` but not applied).
-  The home hero slogan uses Archivo (variable, expanded width), self-hosted via `@fontsource-variable/archivo`.
-  The home hero (`HomeWelcome.jsx` + `custom_home.css`) draws the services as a single-line (unifilar)
-  electrical diagram: a busbar with one feeder and breaker per service, linking to `/services#...`.
+- Font: Archivo variable, self-hosted (`@fontsource-variable/archivo`), for the whole site: normal width for text,
+  expanded (`font-stretch: 115%`, classes `ges-h2` / `ges-display`) for headings. It is imported in `main.jsx`, not in
+  `index.css`, because Tailwind's PostCSS plugin breaks the font file URLs.
+- GSAP + ScrollTrigger + `@gsap/react`, always imported from `src/lib/gsap.js` (see "Visual design")
 - EmailJS for the contact form, `@react-google-maps/api` for the map on the home page
 - Path alias `@/` → `src/` (configured in `vite.config.js` and `jsconfig.json`)
 - Some dependencies are installed but unused (bootstrap, scroll-carousel-react, hover-carousel,
@@ -52,6 +52,7 @@ src/router/AppRouter.jsx    routes; Navbar is rendered here, each page renders i
 src/app/pages/              one component per route (Home, Services, Proyects, About, Contact, Page404)
 src/app/components/         page sections (Navbar, Footer, HomeWelcome, Partners, ContactForm, Seo, ...)
 src/app/assets/img|svg/     images, imported from components (Vite hashes them)
+src/lib/gsap.js             GSAP with its plugins registered, and the MOTION_OK media query
 src/lib/site.js             SITE_URL + per-page SEO titles/descriptions (PAGE_META)
 src/lib/services.js         the 8 service lines (id/anchor, title, short label, summary): drives the services page,
                             the navbar menu and the home hero diagram
@@ -72,6 +73,20 @@ src/components/ui/          shadcn components (button, carousel)
 
 `EnergyEffiency.jsx` and `Maintainance.jsx` exist but are not routed (placeholders).
 
+## Visual design
+
+- **Idea:** the site is drawn as a single-line (unifilar) electrical diagram. Home hero (`HomeWelcome.jsx`): a busbar
+  with one feeder and breaker per service. Services page: the bus runs down the page and is energized by the scroll,
+  closing one breaker per service (`ges-line`, `ges-tap` in `custom_home.css`).
+- **Colors:** only the brand amber, navy `#111827`, white and neutral grays. Amber is for surfaces, lines and buttons
+  (with navy text); never amber text on white, it can't be read. Amber text is fine on navy.
+- Shared classes live in `src/index.css`: `ges-h2`, `ges-display`, `ges-btn`, `ges-link`, `ges-input`, `ges-focus`
+  (inside `ges-on-dark` on navy sections). Content is left-aligned in `max-w-7xl px-6 lg:px-8`; corners are 2px.
+- **Motion:** only the hero sequence, the services bus, the photo-column drift on the home page and the banner parallax.
+  Don't add fade-ins to every section. Put GSAP code in `useGSAP` + `gsap.matchMedia()` with `MOTION_OK`, so the
+  page is complete without animation for visitors who prefer reduced motion.
+- The navbar is sticky; `scroll-padding-top` in `index.css` keeps anchors from landing under it.
+
 ## SEO conventions — keep these when editing
 
 - **Every routed page renders `<Seo {...PAGE_META.xxx} />`** (`src/app/components/Seo.jsx`), which sets
@@ -84,7 +99,7 @@ src/components/ui/          shadcn components (button, carousel)
   EmergencyService, SucessStories) use `<h2>`, because they appear on pages that already have an h1.
 - **Every `<img>` needs a descriptive Spanish `alt`** that says what the photo shows (place/client and
   equipment when known). Use `alt=""` only for purely decorative images (hero backgrounds, the
-  `aria-hidden` photo grid on the home page, duplicated marquee logos).
+  `aria-hidden` photo grid on the home page, photos that repeat the text).
 - Business details (address, phones, hours) appear in both `Contact.jsx` and the JSON-LD in
   `index.html`; keep them consistent (and consistent with the Google Business Profile).
 - Social profiles (WhatsApp, LinkedIn, Instagram, Facebook) are linked in `Footer.jsx` and listed in the
@@ -115,7 +130,7 @@ them with the original photos when available.
 - Brand colors: primary `global-main-color` `#fcc26c` (hover `global-main-color-dark` `#E1B169`),
   footer `#111827`. Logos (2026-12): `src/app/assets/svg/logo-horizontal.svg` (navbar; cropped to the
   artwork, white background removed), `logo-horizontal-blanco.svg` (same with white text, for the dark
-  footer) and `logo-principal.svg` (square, used in `TestimonialCard`;
+  footer) and `logo-principal.svg` (square, not used in the pages;
   `public/logo-512.png` is rendered from it for the JSON-LD `logo`). `public/favicon.svg` is the older
   "G" plug symbol.
 
@@ -132,5 +147,5 @@ out with `/* eslint-disable react/prop-types */` (see `Seo.jsx`).
   non-JS crawlers and link previews only see `index.html` defaults); move to Spanish slugs
   (`/servicios`, `/proyectos`, `/nosotros`, `/contacto`) with 301s; serve home at `/` instead of
   redirecting to `/home`; return a real 404 status.
-- Several project carousels repeat the same photo 2–4 times (`Proyects.jsx`).
-- The JS bundle is about 670 kB (Vite warns about it); the routes could be code-split with `React.lazy`.
+- Two projects have a single photo (Morazán, Honduras) and others are low resolution (`Proyects.jsx`); add more when available.
+- The JS bundle is about 770 kB (Vite warns about it); the routes could be code-split with `React.lazy`.

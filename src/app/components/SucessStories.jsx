@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { NavLink } from 'react-router-dom'
+import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap'
 
 import image1 from '../assets/img/poste_1-thumb.webp'
 import image2 from '../assets/img/tablero_1-thumb.webp'
@@ -8,126 +10,69 @@ import image5 from '../assets/img/subestacion_1-thumb.webp'
 import image6 from '../assets/img/planta_2-thumb.webp'
 import image7 from '../assets/img/medidor_1-thumb.webp'
 
-export const SucessStories = () => {
-  return (
-    <div className="relative overflow-hidden bg-white">
-      <div className="pb-[48rem] pt-16 sm:pb-40 sm:pt-24 lg:pb-48 lg:pt-40">
-        <div className="relative mx-auto max-w-7xl px-4 sm:static sm:px-6 lg:px-8">
-          <div className="sm:max-w-lg">
-            <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-              Compromiso y <span className='text-global-main-color'>calidad</span> garantizados
-            </h2>
-            <p className="mt-4 text-xl text-gray-500">
-            Global Electric Services se compromete a ofrecer los mejores servicios al cliente y al mismo tiempo garantizar que sus sistemas eléctricos estén actualizados, sean seguros y eficientes. Cuando se trata de nuestros servicios de instalación, 
-            mantenimiento y reparación eléctricos, prometemos brindar soluciones de alta calidad a través de nuestro personal profesional y calificado.
-            </p>
-          </div>
-          <div>
-            <div className="mt-10">
-              {/* Decorative image grid */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none lg:absolute lg:inset-y-0 lg:mx-auto lg:w-full lg:max-w-7xl"
-              >
-                <div className="absolute transform sm:left-1/2 sm:top-0 sm:translate-x-8 lg:left-1/2 lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-8">
-                  <div className="flex items-center space-x-6 lg:space-x-8">
-                    <div className="grid flex-shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
-                      <div className="h-64 w-44 overflow-hidden rounded-lg sm:opacity-0 lg:opacity-100">
-                        <img
-                          src={image1}
-                          alt=""
-                          width={352}
-                          height={512}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                      <div className="h-64 w-44 overflow-hidden rounded-lg">
-                        <img
-                          src={image2}
-                          alt=""
-                          width={352}
-                          height={512}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                    </div>
-                    <div className="grid flex-shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
-                      <div className="h-64 w-44 overflow-hidden rounded-lg">
-                        <img
-                          src={image3}
-                          alt=""
-                          width={352}
-                          height={512}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                      <div className="h-64 w-44 overflow-hidden rounded-lg">
-                        <img
-                          src={image4}
-                          alt=""
-                          width={352}
-                          height={512}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                      <div className="h-64 w-44 overflow-hidden rounded-lg">
-                        <img
-                          src={image5}
-                          alt=""
-                          width={352}
-                          height={512}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                    </div>
-                    <div className="grid flex-shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
-                      <div className="h-64 w-44 overflow-hidden rounded-lg">
-                        <img
-                          src={image6}
-                          alt=""
-                          width={352}
-                          height={512}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                      <div className="h-64 w-44 overflow-hidden rounded-lg">
-                        <img
-                          src={image7}
-                          alt=""
-                          width={352}
-                          height={512}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+// `drift`: how far the column moves (px) while the section crosses the screen.
+const columns = [
+  { images: [image1, image2], drift: 50, className: 'pt-16 sm:pt-24' },
+  { images: [image3, image4, image5], drift: -50, className: '' },
+  { images: [image6, image7], drift: 90, className: 'pt-16 sm:pt-24' },
+]
 
-              <NavLink
-                to="/contact"
-                className="inline-block rounded-md border border-transparent bg-global-main-color px-8 py-3 text-center font-medium text-footer-bg-color hover:bg-global-main-color-dark"
-              >
-                ¡Cotiza ya!
-              </NavLink>
+export const SucessStories = () => {
+  const root = useRef(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(`(min-width: 1024px) and ${MOTION_OK}`, () => {
+      gsap.utils.toArray('.photo-column').forEach((column, i) => {
+        gsap.fromTo(
+          column,
+          { y: -columns[i].drift },
+          {
+            y: columns[i].drift,
+            ease: 'none',
+            scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+          },
+        )
+      })
+    })
+  }, { scope: root })
+
+  return (
+    <section ref={root} className="overflow-hidden bg-white py-20 sm:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-14 px-6 lg:grid-cols-2 lg:px-8">
+        <div className="max-w-xl">
+          <h2 className="ges-h2 text-footer-bg-color">Compromiso y calidad garantizados</h2>
+          <p className="mt-6 text-lg leading-relaxed text-gray-600">
+            Global Electric Services se compromete a ofrecer los mejores servicios al cliente y al mismo tiempo
+            garantizar que sus sistemas eléctricos estén actualizados, sean seguros y eficientes. Cuando se trata de
+            nuestros servicios de instalación, mantenimiento y reparación eléctricos, prometemos brindar soluciones de
+            alta calidad a través de nuestro personal profesional y calificado.
+          </p>
+          <NavLink to="/contact" className="ges-btn ges-focus mt-9">
+            Solicitar cotización
+          </NavLink>
+        </div>
+
+        {/* Decorative image grid */}
+        <div aria-hidden="true" className="pointer-events-none grid grid-cols-3 gap-3 sm:gap-5">
+          {columns.map((column) => (
+            <div key={column.images[0]} className={`photo-column flex flex-col gap-3 sm:gap-5 ${column.className}`}>
+              {column.images.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  width={352}
+                  height={512}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[11/16] w-full rounded-sm object-cover"
+                />
+              ))}
             </div>
-          </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   )
 }

@@ -1,9 +1,13 @@
 /* eslint-disable react/prop-types -- project does not use the prop-types package */
+import { useRef } from 'react'
 import './css/custom_home.css'
+import { PageHero } from '../components/PageHero'
 import { Footer } from '../components/Footer'
 import { Seo } from '../components/Seo'
 import { PAGE_META } from '@/lib/site'
 import { SERVICES } from '@/lib/services'
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { useParallax } from '@/lib/useParallax'
 import servicesHeroBanner from '../assets/img/cover-servicios1.webp'
 // 01 Ingeniería y estudios especializados
 import ingDisenoPlanos from '../assets/img/ingenieria-diseno-planos.webp'
@@ -177,14 +181,15 @@ const CONTENT = {
 const ServiceSection = ({ service, content, reversed }) => (
   <section
     id={service.id}
-    className='mx-auto grid max-w-2xl scroll-mt-4 grid-cols-1 items-center gap-x-12 gap-y-12 px-4 py-20 sm:px-6 sm:py-24 lg:max-w-7xl lg:grid-cols-2 lg:px-8'
+    className='ges-service relative grid grid-cols-1 gap-x-24 gap-y-10 pb-20 pl-14 pr-6 sm:pb-28 lg:grid-cols-2 lg:px-8'
   >
+    <span aria-hidden='true' className={`ges-tap ${reversed ? '' : 'ges-tap-left'}`} />
     {/* old anchors (before the 2026 catalog) still land on the right section */}
     {service.legacyIds?.map((id) => (
       <span key={id} id={id} aria-hidden='true' className='sr-only' />
     ))}
     <div className={reversed ? 'lg:order-2' : undefined}>
-      <h2 className='text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl'>{service.title}</h2>
+      <h2 className='ges-h2 text-footer-bg-color'>{service.title}</h2>
       <p className='mt-4 max-w-prose text-lg leading-relaxed text-gray-600'>{content.intro}</p>
 
       {content.items && (
@@ -192,7 +197,7 @@ const ServiceSection = ({ service, content, reversed }) => (
           {content.items.map((item) => (
             <div key={item.name} className='border-t-2 border-global-main-color pt-4'>
               <dt className='font-semibold text-gray-900'>{item.name}</dt>
-              <dd className='mt-1.5 text-sm leading-relaxed text-gray-600'>{item.description}</dd>
+              <dd className='mt-1.5 leading-relaxed text-gray-600'>{item.description}</dd>
             </div>
           ))}
         </dl>
@@ -209,10 +214,10 @@ const ServiceSection = ({ service, content, reversed }) => (
         </ol>
       )}
 
-      {content.note && <p className='mt-8 max-w-prose text-sm leading-relaxed text-gray-600'>{content.note}</p>}
+      {content.note && <p className='mt-8 max-w-prose leading-relaxed text-gray-600'>{content.note}</p>}
     </div>
 
-    <div className={`grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 ${reversed ? 'lg:order-1' : ''}`}>
+    <div className={`grid grid-cols-2 content-start gap-3 sm:gap-4 ${reversed ? 'lg:order-1' : ''}`}>
       {content.photos.map((photo) => (
         <img
           key={photo.alt}
@@ -220,7 +225,7 @@ const ServiceSection = ({ service, content, reversed }) => (
           alt={photo.alt}
           loading='lazy'
           decoding='async'
-          className='aspect-square h-full w-full rounded-lg bg-gray-100 object-cover'
+          className='aspect-square w-full rounded-sm bg-gray-100 object-cover'
         />
       ))}
     </div>
@@ -228,36 +233,55 @@ const ServiceSection = ({ service, content, reversed }) => (
 )
 
 export const Services = () => {
+  const heroImage = useParallax()
+  const line = useRef(null)
+
+  // The bus is energized as the page scrolls: the amber conductor follows the reading position
+  // and each service's breaker closes when the conductor reaches it.
+  useGSAP(() => {
+    const sections = gsap.utils.toArray('.ges-service')
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      gsap.fromTo(
+        '.ges-line-live',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: line.current, start: 'top 60%', end: 'bottom 60%', scrub: true },
+        },
+      )
+      sections.forEach((section) => {
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top+=26 60%', // the breaker sits 26px below the section's top
+          onEnter: () => section.classList.add('is-live'),
+          onLeaveBack: () => section.classList.remove('is-live'),
+        })
+      })
+    })
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      sections.forEach((section) => section.classList.add('is-live'))
+    })
+  }, { scope: line })
+
   return (
-    <div className="bg-background text-foreground">
+    <div>
       <Seo {...PAGE_META.services} />
-      <header className="relative min-h-[20rem] overflow-hidden border-b border-border/40 sm:min-h-[24rem]">
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <img
-            src={servicesHeroBanner}
-            alt=""
-            fetchPriority="high"
-            className="h-full w-full object-cover object-center"
-          />
+      <PageHero
+        title='Nuestros servicios'
+        text='Ingeniería, energía y mantenimiento especializado para industria, comercio, servicios públicos y gobierno en El Salvador y Centroamérica.'
+        image={servicesHeroBanner}
+        imageRef={heroImage}
+      />
+      <div className='bg-white pt-20 sm:pt-28'>
+        <div ref={line} className='ges-line mx-auto max-w-7xl'>
+          <span aria-hidden='true' className='ges-line-track' />
+          <span aria-hidden='true' className='ges-line-live' />
+          {SERVICES.map((service, i) => (
+            <ServiceSection key={service.id} service={service} content={CONTENT[service.id]} reversed={i % 2 === 1} />
+          ))}
         </div>
-        <div
-          className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-b from-black/50 via-black/55 to-black/65"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-          <h1 className="text-3xl font-semibold tracking-tight !text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-4xl lg:text-5xl">
-            Nuestros servicios
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed !text-gray-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)] sm:text-lg">
-            Ingeniería, energía y mantenimiento especializado para industria, comercio, servicios públicos y
-            gobierno en El Salvador y Centroamérica.
-          </p>
-        </div>
-      </header>
-      <div className="bg-white">
-        {SERVICES.map((service, i) => (
-          <ServiceSection key={service.id} service={service} content={CONTENT[service.id]} reversed={i % 2 === 1} />
-        ))}
       </div>
       <Footer/>
     </div>

@@ -2,8 +2,10 @@ import React from 'react'
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
 const containerStyle = {
-  width: '100vw',
-  height: '50vh'
+  width: '100%',
+  height: '50vh',
+  // Google positions its notices against this box; without it they land on top of the page
+  position: 'relative'
 };
 
 const center = {
