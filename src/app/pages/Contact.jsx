@@ -31,7 +31,7 @@ export const Contact = () => {
                   <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg bg-global-main-color">
                     <FontAwesomeIcon icon={faLocationDot} className="h-6 w-6 text-white" aria-hidden="true" />
                   </div>
-                  Direccion
+                  Dirección
                 </dt>
                 <dd className="mt-2 text-base leading-7 text-gray-600">Final Calle San Salvador Poniente lote #3
                   Colonia Quezaltepec, Santa Tecla</dd>
@@ -41,7 +41,7 @@ export const Contact = () => {
                   <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg bg-global-main-color">
                     <FontAwesomeIcon icon={faWhatsapp} className="h-6 w-6 text-white" aria-hidden="true" />
                   </div>
-                  LLamanos
+                  Llámanos
                 </dt>
                 <dd className="mt-2 text-base leading-7 text-gray-600">
                   <a href="https://wa.me/50372973572" target="_blank" rel="noreferrer" className="text-global-main-color hover:text-global-main-color-dark">+503 7297-3572</a> <br />
@@ -54,7 +54,7 @@ export const Contact = () => {
                   <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg bg-global-main-color">
                     <FontAwesomeIcon icon={faEnvelope} className="h-6 w-6 text-white" aria-hidden="true" />
                   </div>
-                  Envia Correo
+                  Envía un correo
                 </dt>
                 <dd className="mt-2 text-base leading-7 text-gray-600">
                   gerencia@globalelectricsv.com <br />
@@ -70,7 +70,7 @@ export const Contact = () => {
                   </div>
                   Horas
                 </dt>
-                <dd className="mt-2 text-base leading-7 text-gray-600">Nos econtramos disponibles 24/7</dd>
+                <dd className="mt-2 text-base leading-7 text-gray-600">Nos encontramos disponibles 24/7</dd>
               </div>
             </dl>
           </div>

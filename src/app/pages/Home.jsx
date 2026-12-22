@@ -28,9 +28,9 @@ export const Home = () => {
           href="https://wa.me/50376765329"
           target="_blank"
           rel="noreferrer"
-          className="inline-block rounded-md border border-transparent bg-global-main-color px-8 py-3 text-center font-medium text-white hover:bg-global-main-color-dark"
+          className="inline-block rounded-md border border-transparent bg-global-main-color px-8 py-3 text-center font-medium text-footer-bg-color hover:bg-global-main-color-dark"
         >
-          Contactanos
+          Contáctanos
         </a>
       </div>
       <WhyUs/>

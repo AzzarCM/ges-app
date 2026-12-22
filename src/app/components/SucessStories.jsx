@@ -120,9 +120,9 @@ export const SucessStories = () => {
 
               <NavLink
                 to="/contact"
-                className="inline-block rounded-md border border-transparent bg-global-main-color px-8 py-3 text-center font-medium text-white hover:bg-global-main-color-dark"
+                className="inline-block rounded-md border border-transparent bg-global-main-color px-8 py-3 text-center font-medium text-footer-bg-color hover:bg-global-main-color-dark"
               >
-                Cotiza ya!
+                ¡Cotiza ya!
               </NavLink>
             </div>
           </div>

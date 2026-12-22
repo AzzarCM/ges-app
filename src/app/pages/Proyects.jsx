@@ -42,10 +42,10 @@ import proyectsHeroBanner from '../assets/img/banner-2.webp'
 const projects = [
   {
     id: 'hospital',
-    title: 'Remodelacion de subestacion electrica e instalación de un generador de emergencia.',
+    title: 'Remodelación de subestación eléctrica e instalación de un generador de emergencia.',
     paragraphs: [
       'Remodelación de subestación eléctrica e instalación de un generador de emergencia.',
-      'Se realizo la remodelacion de la subestacion electrica y la instalacion de un generador de emergencia en el Hospital General de El Salvador',
+      'Se realizó la remodelación de la subestación eléctrica y la instalación de un generador de emergencia en el Hospital General de El Salvador',
     ],
     images: [
       { src: hospital1, alt: 'Transformador con acometida de cables en la subestación remodelada del Hospital General de El Salvador' },
@@ -56,9 +56,9 @@ const projects = [
   },
   {
     id: 'cabana',
-    title: 'Mantenimiento a subestacion y línea primaria',
+    title: 'Mantenimiento a subestación y línea primaria',
     paragraphs: [
-      'Mantenimiento a subestacion y línea primaria en Ingenio La Cabaña',
+      'Mantenimiento a subestación y línea primaria en Ingenio La Cabaña',
       'Se realizó el mantenimiento a la subestación y línea primaria',
     ],
     images: [
@@ -72,9 +72,9 @@ const projects = [
 
   {
     id: 'asamblea',
-    title: 'Instalación de transferencia automatica para planta de emergecencia',
+    title: 'Instalación de transferencia automática para planta de emergencia',
     paragraphs: [
-      'Instalación de transferencia automatica para planta de emergecencia en la Asamblea Legislativa',
+      'Instalación de transferencia automática para planta de emergencia en la Asamblea Legislativa',
     ],
     images: [
       { src: asamblea1, alt: 'Tablero de transferencia automática instalado en la Asamblea Legislativa' },
@@ -86,10 +86,10 @@ const projects = [
 
   {
     id: 'hilasal',
-    title: 'Remplazo e instalación de acometida de media tension 35kv',
+    title: 'Reemplazo e instalación de acometida de media tensión de 35 kV',
     paragraphs: [
-      'Remplazo e instalación de acometida de media tension 35kv en Hilasal',
-      'Instalacion de transferencias y cableado electrico mas de 300 metros'
+      'Reemplazo e instalación de acometida de media tensión de 35 kV en Hilasal',
+      'Instalación de transferencias y más de 300 metros de cableado eléctrico'
     ],
     images: [
       { src: hilasal1, alt: 'Terminales de media tensión 35 kV instalados en celda de Hilasal' },
@@ -100,9 +100,9 @@ const projects = [
   },
   {
     id: 'lido',
-    title: 'Instalacion de planta de generacion y respaldo de energia',
+    title: 'Instalación de planta de generación y respaldo de energía',
     paragraphs: [
-      'Instalación de planta de generación y respaldo de energía en el Alimvasa (Lido)',
+      'Instalación de planta de generación y respaldo de energía en Alimvasa (Lido)',
       'Se entregaron memorias de cálculo, cuadros de carga, diagramas unifilares y detalles constructivos. Se instalaron generadores de 1000 kVA',
     ],
     images: [

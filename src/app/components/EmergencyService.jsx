@@ -30,8 +30,8 @@ export const EmergencyService = () => {
               <p className="text-2xl font-semibold leading-7 text-global-main-color">24/7</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Servicio de <span className='text-global-main-color'>Emergencia</span> eléctrica</h2>
               <p className="mt-6 text-lg leading-8 text-gray-600">
-              Póngase en contacto con nuestros técnicos eléctricos de confianza para analizar las necesidades eléctricas 
-              usted requiera y dejar que le ayuden a tomar las decisiones correctas. <br/> Llame para un presupuesto gratuito hoy.
+              Póngase en contacto con nuestros técnicos eléctricos de confianza para analizar las necesidades eléctricas
+              que usted tenga y dejar que le ayuden a tomar las decisiones correctas. <br/> Llame para un presupuesto gratuito hoy.
               </p>
               <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none">
                 {features.map((feature) => (

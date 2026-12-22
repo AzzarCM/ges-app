@@ -8,7 +8,7 @@ import banner2 from '../assets/img/banner-2.webp'
 
 const stats = [
   { name: 'Precios accesibles', value: '12', icon: BanknotesIcon },
-  { name: 'Tecnicos calificados y certificados', value: '300+', icon: CheckCircleIcon },
+  { name: 'Técnicos calificados y certificados', value: '300+', icon: CheckCircleIcon },
   { name: 'Tiempo de proyectos garantizados', value: '40', icon: ClockIcon },
   { name: 'Cotizaciones gratuitas y detalladas', value: 'Unlimited', icon: HandThumbUpIcon },
 ]
@@ -52,15 +52,15 @@ export const WhyUs = () => {
       />
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl lg:mx-0">
-          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">Trabaja con nosotros</h2>
+          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">¿Por qué elegirnos?</h2>
           <p className="mt-6 text-lg leading-8 text-gray-300">
             Global Electric Services ofrece un conjunto completo de
-            Servicios eléctricos en El Salvador, al servicio de la gente
-            con soluciones profesionales entregadas por nuestros certificados
-            y técnicos autorizados.
+            servicios eléctricos en El Salvador, al servicio de la gente
+            con soluciones profesionales entregadas por nuestros técnicos
+            certificados y autorizados.
             <br/>
-            Así es como nos diferenciamos de otros productos eléctricos
-            servicios en la zona.
+            Así es como nos diferenciamos de otros servicios eléctricos
+            en la zona.
           </p>
         </div>
         <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
