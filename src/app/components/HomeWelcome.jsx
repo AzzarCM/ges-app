@@ -1,8 +1,9 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import '@fontsource-variable/archivo/wdth.css'
 import '../pages/css/custom_home.css'
 import heroImage from '../assets/img/poste_1.webp'
 import { SERVICES } from '@/lib/services'
+import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap'
 
 // Services drawn as feeders hanging off a busbar, like a single-line (unifilar) diagram.
 const feeders = SERVICES.map((service) => ({ label: service.short, to: `/services#${service.id}` }))
@@ -10,8 +11,30 @@ const feeders = SERVICES.map((service) => ({ label: service.short, to: `/service
 // The photo is a real <img> (not a CSS background) so the browser discovers it early
 // and loads it with high priority: it is the Largest Contentful Paint element of the home page.
 export const HomeWelcome = () => {
+  const root = useRef(null)
+
+  // Energizing sequence: the bus draws itself, then each breaker closes (flashes amber) and its
+  // service appears, in order. The slogan and the buttons don't wait for it.
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add({ motion: MOTION_OK, horizontal: '(min-width: 1280px)' }, ({ conditions }) => {
+      if (!conditions.motion) return
+      const axis = conditions.horizontal ? 'scaleX' : 'scaleY'
+      gsap
+        .timeline({ delay: 0.2 })
+        .from('.ges-source', { scale: 0, duration: 0.3, ease: 'back.out(2)' })
+        .from('.ges-bus', { [axis]: 0, duration: 1.1, ease: 'power2.inOut' })
+        .from('.ges-feeder', { opacity: 0, duration: 0.25, stagger: 0.09 }, 0.55)
+        .from(
+          '.ges-breaker',
+          { backgroundColor: '#fcc26c', scale: 1.5, duration: 0.5, stagger: 0.09, clearProps: 'all' },
+          0.55,
+        )
+    })
+  }, { scope: root })
+
   return (
-    <section className='ges-hero relative isolate overflow-hidden bg-footer-bg-color text-white'>
+    <section ref={root} className='ges-hero ges-on-dark relative isolate overflow-hidden bg-footer-bg-color text-white'>
       <div className='grid lg:min-h-[calc(100svh-88px)] lg:grid-cols-12'>
         <div className='relative h-72 sm:h-96 lg:order-2 lg:col-span-5 lg:h-auto xl:col-span-4'>
           <img
@@ -41,7 +64,7 @@ export const HomeWelcome = () => {
               href='https://wa.me/50376765329'
               target='_blank'
               rel='noreferrer'
-              className='ges-focus rounded-sm bg-global-main-color px-6 py-3 font-semibold text-footer-bg-color transition-colors hover:bg-global-main-color-dark'
+              className='ges-btn ges-focus'
             >
               Cotizar por WhatsApp
             </a>
@@ -58,8 +81,8 @@ export const HomeWelcome = () => {
               <span aria-hidden='true' className='ges-source' />
               <span aria-hidden='true' className='ges-bus' />
               <ul className='ges-feeders'>
-                {feeders.map((feeder, i) => (
-                  <li key={feeder.to} style={{ '--i': i }}>
+                {feeders.map((feeder) => (
+                  <li key={feeder.to}>
                     <Link to={feeder.to} className='ges-feeder ges-focus'>
                       <span aria-hidden='true' className='ges-breaker' />
                       <span className='ges-feeder-label'>{feeder.label}</span>

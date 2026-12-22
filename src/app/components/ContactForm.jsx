@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import Swal from 'sweetalert2'
 import emailjs from '@emailjs/browser';
 
-export const ContactForm = () => {
+// Only the form: the contact page places it next to the contact details.
+export const ContactFields = () => {
   const form = useRef();
   const [isSending, setIsSending] = useState(false);
 
@@ -53,101 +54,111 @@ export const ContactForm = () => {
   };
 
   return (
-    <div className="bg-white px-6 py-24 sm:py-32 lg:px-8">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Envíanos un <span className='text-global-main-color'>mensaje</span></h2>
-        <p className="mt-2 text-2xl font-thin leading-8 text-gray-600">
-          Puedes escribirnos para ponernos en contacto contigo
-        </p>
+    <form ref={form} onSubmit={sendEmail}>
+      <div className="grid grid-cols-1 gap-x-8 gap-y-6">
+        <div className="sm:col-span-2">
+          <label htmlFor="user_name" className="block font-medium text-footer-bg-color">
+            Nombre
+          </label>
+          <div className="mt-2">
+            <input
+              type="text"
+              name="user_name"
+              id="user_name"
+              autoComplete="name"
+              required
+              className="ges-input"
+            />
+          </div>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="company_name" className="block font-medium text-footer-bg-color">
+            Empresa
+          </label>
+          <div className="mt-2">
+            <input
+              type="text"
+              name="company_name"
+              id="company_name"
+              autoComplete="organization"
+              className="ges-input"
+            />
+          </div>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="user_email" className="block font-medium text-footer-bg-color">
+            Email
+          </label>
+          <div className="mt-2">
+            <input
+              type="email"
+              name="user_email"
+              id="user_email"
+              autoComplete="email"
+              required
+              className="ges-input"
+            />
+          </div>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="phone_number" className="block font-medium text-footer-bg-color">
+            Teléfono de contacto
+          </label>
+          <div className="relative mt-2">
+            <input
+              type="tel"
+              name="phone_number"
+              id="phone_number"
+              autoComplete="tel"
+              className="ges-input"
+            />
+          </div>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="message" className="block font-medium text-footer-bg-color">
+            Mensaje
+          </label>
+          <div className="mt-2">
+            <textarea
+              required
+              name="message"
+              id="message"
+              rows={4}
+              className="ges-input"
+            />
+          </div>
+        </div>
       </div>
-      <form ref={form} onSubmit={sendEmail} className="mx-auto mt-16 max-w-xl sm:mt-20">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-6">
-          <div className="sm:col-span-2">
-            <label htmlFor="user_name" className="block text-sm font-semibold leading-6 text-gray-900">
-              Nombre
-            </label>
-            <div className="mt-2.5">
-              <input
-                type="text"
-                name="user_name"
-                id="user_name"
-                autoComplete="name"
-                required
-                className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-              />
-            </div>
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="company_name" className="block text-sm font-semibold leading-6 text-gray-900">
-              Empresa
-            </label>
-            <div className="mt-2.5">
-              <input
-                type="text"
-                name="company_name"
-                id="company_name"
-                autoComplete="organization"
-                className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-              />
-            </div>
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="user_email" className="block text-sm font-semibold leading-6 text-gray-900">
-              Email
-            </label>
-            <div className="mt-2.5">
-              <input
-                type="email"
-                name="user_email"
-                id="user_email"
-                autoComplete="email"
-                required
-                className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-              />
-            </div>
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="phone_number" className="block text-sm font-semibold leading-6 text-gray-900">
-              Teléfono de contacto
-            </label>
-            <div className="relative mt-2.5">
-              <input
-                type="tel"
-                name="phone_number"
-                id="phone_number"
-                autoComplete="tel"
-                className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-              />
-            </div>
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="message" className="block text-sm font-semibold leading-6 text-gray-900">
-              Mensaje
-            </label>
-            <div className="mt-2.5">
-              <textarea
-                required
-                name="message"
-                id="message"
-                rows={4}
-                className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-              />
-            </div>
-          </div>
-        </div>
-        <div className="hidden" aria-hidden="true">
-          <input type="text" name="ges_extra" tabIndex={-1} autoComplete="off" />
-        </div>
-        <div className="mt-10">
-          <button
-            type="submit"
-            disabled={isSending}
-            className="block w-full rounded-md bg-global-main-color px-3.5 py-2.5 text-center text-sm font-semibold text-footer-bg-color shadow-sm hover:bg-global-main-color-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-footer-bg-color disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isSending ? 'Enviando…' : 'Enviar'}
-          </button>
-        </div>
-      </form>
-    </div>
+      <div className="hidden" aria-hidden="true">
+        <input type="text" name="ges_extra" tabIndex={-1} autoComplete="off" />
+      </div>
+      <div className="mt-10">
+        <button
+          type="submit"
+          disabled={isSending}
+          className="ges-btn ges-focus w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          {isSending ? 'Enviando…' : 'Enviar'}
+        </button>
+      </div>
+    </form>
   )
 }
+
+export const ContactForm = () => (
+  <section className="bg-white py-20 sm:py-28">
+    <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-6 lg:grid-cols-2 lg:px-8">
+      <div>
+        <h2 className="ges-h2 text-footer-bg-color">Envíanos un mensaje</h2>
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-gray-600">
+          Cuéntanos qué necesitas y nos pondremos en contacto contigo. Si prefieres,{' '}
+          <a href="https://wa.me/50376765329" target="_blank" rel="noreferrer" className="ges-link ges-focus font-medium">
+            escríbenos por WhatsApp
+          </a>
+          .
+        </p>
+      </div>
+      <ContactFields />
+    </div>
+  </section>
+)

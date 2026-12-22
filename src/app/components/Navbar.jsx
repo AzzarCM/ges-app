@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react'
 import { Dialog, Disclosure, Popover, Transition } from '@headlessui/react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import {
   Bars3Icon,
   Battery100Icon,
@@ -43,12 +43,19 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(' ')
 }
 
+// The current page is marked with an amber bar under its link.
+const desktopLink = ({ isActive }) =>
+  classNames(
+    'ges-focus border-b-2 py-1 font-medium text-footer-bg-color transition-colors hover:border-global-main-color',
+    isActive ? 'border-global-main-color' : 'border-transparent',
+  )
+
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
 
-    <header className="bg-white">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between lg:px-8" aria-label="Global">
+    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8" aria-label="Principal">
         <div className="flex lg:flex-1">
           <NavLink to="/" className="-m-1.5 p-1.5">
             <img className="h-14 w-auto sm:h-16 my-3" src={logo} alt="Global Electric Services – Inicio" width={264} height={64} />
@@ -60,13 +67,13 @@ export const Navbar = () => {
             className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
             onClick={() => setMobileMenuOpen(true)}
           >
-            <span className="sr-only">Open main menu</span>
+            <span className="sr-only">Abrir menú</span>
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
         <Popover.Group className="hidden lg:flex lg:gap-x-12">
           <Popover className="relative">
-            <Popover.Button className="flex items-center gap-x-1 text-sm font-semibold leading-6 text-gray-900">
+            <Popover.Button className="ges-focus flex items-center gap-x-1 py-1 font-medium text-footer-bg-color">
               Servicios
               <ChevronDownIcon className="h-5 w-5 flex-none text-gray-400" aria-hidden="true" />
             </Popover.Button>
@@ -80,21 +87,21 @@ export const Navbar = () => {
               leaveFrom="opacity-100 translate-y-0"
               leaveTo="opacity-0 translate-y-1"
             >
-              <Popover.Panel className="absolute -left-8 top-full z-10 mt-3 w-screen max-w-2xl overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5">
+              <Popover.Panel className="absolute -left-8 top-full z-10 mt-3 w-screen max-w-2xl overflow-hidden rounded-sm border-t-2 border-global-main-color bg-white shadow-xl">
                 <div className="grid grid-cols-2 gap-x-2 p-4">
                   {products.map((item) => (
                     <div
                       key={item.name}
-                      className="group relative flex items-start gap-x-4 rounded-lg p-3 text-sm leading-6 hover:bg-gray-50"
+                      className="group relative flex items-start gap-x-4 rounded-sm p-3 text-sm leading-6 hover:bg-gray-50"
                     >
-                      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
-                        <item.icon className="h-6 w-6 text-gray-600 group-hover:text-global-main-color" aria-hidden="true" />
+                      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-sm bg-gray-100 group-hover:bg-white">
+                        <item.icon className="h-6 w-6 text-footer-bg-color" aria-hidden="true" />
                       </div>
                       <div className="flex-auto">
-                        <a href={item.href} className="block font-semibold text-gray-900">
+                        <Popover.Button as={Link} to={item.href} className="block font-semibold text-gray-900">
                           {item.name}
                           <span className="absolute inset-0" />
-                        </a>
+                        </Popover.Button>
                         <p className="mt-0.5 leading-5 text-gray-600">{item.description}</p>
                       </div>
                     </div>
@@ -116,22 +123,25 @@ export const Navbar = () => {
             </Transition>
           </Popover>
 
-          <NavLink to="/proyects" className="text-sm font-semibold leading-6 text-gray-900">
+          <NavLink to="/proyects" className={desktopLink}>
             Proyectos
           </NavLink>
-          <NavLink to="/about" className="text-sm font-semibold leading-6 text-gray-900">
+          <NavLink to="/about" className={desktopLink}>
             Nosotros
           </NavLink>
-          <NavLink to="/contact" className="text-sm font-semibold leading-6 text-gray-900">
+          <NavLink to="/contact" className={desktopLink}>
             Contacto
           </NavLink>
         </Popover.Group>
-        {/* Keeps the nav links centered on desktop (previously held a hidden "Log in" link) */}
-        <div className="hidden lg:flex lg:flex-1" aria-hidden="true" />
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+          <a href="https://wa.me/50376765329" target="_blank" rel="noreferrer" className="ges-btn ges-focus">
+            Cotizar por WhatsApp
+          </a>
+        </div>
       </nav>
       <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
-        <div className="fixed inset-0 z-10" />
-        <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+        <div className="fixed inset-0 z-50 bg-footer-bg-color/50" />
+        <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
           <div className="flex items-center justify-between">
             <NavLink to="/home" className="-m-1.5 p-1.5">
               <img
@@ -146,7 +156,7 @@ export const Navbar = () => {
               className="-m-2.5 rounded-md p-2.5 text-gray-700"
               onClick={() => setMobileMenuOpen(false)}
             >
-              <span className="sr-only">Close menu</span>
+              <span className="sr-only">Cerrar menú</span>
               <XMarkIcon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
