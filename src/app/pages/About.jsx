@@ -7,46 +7,52 @@ import { Footer } from '../components/Footer'
 import { Seo } from '../components/Seo'
 import { PAGE_META } from '@/lib/site'
 import { NavLink } from 'react-router-dom'
-import navidad1 from '../assets/img/eventos/navidad1.webp'
+import { useParallax } from '@/lib/useParallax'
+import equipoGes from '../assets/img/eventos/equipo-ges.webp'
 
 export const About = () => {
+  const heroImage = useParallax()
+
   return (
     <div>
       <Seo {...PAGE_META.about} />
-      <div className="relative isolate min-h-[28rem] overflow-hidden px-6 pt-14 sm:min-h-[32rem] lg:px-8">
-        <div className="absolute inset-0 -z-20">
+      <div className="relative isolate flex min-h-[40rem] items-end overflow-hidden px-6 lg:min-h-[48rem] lg:px-8">
+        <div className="absolute inset-0 -z-20 overflow-hidden">
           <img
-            src={navidad1}
-            alt=""
+            ref={heroImage}
+            src={equipoGes}
+            alt="Equipo de Global Electric Services reunido al aire libre"
+            width={1280}
+            height={960}
             fetchPriority="high"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[50%_45%] will-change-transform"
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/45 to-black/60"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent from-45% via-black/65 via-65% to-black/85"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
-          <div className="hidden sm:mb-8 sm:flex sm:justify-center">
+        <div className="relative z-10 mx-auto max-w-2xl pb-12 lg:pb-16">
+          <div className="hidden sm:mb-6 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-100 ring-1 ring-white/25 backdrop-blur-sm hover:ring-white/40">
               Conoce a nuestro equipo{' '}
               <a href="/about/#team" className="font-semibold text-global-main-color">
                 <span className="absolute inset-0" aria-hidden="true" />
-                 Ver mas <span aria-hidden="true">&rarr;</span>
+                 Ver más <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>
           <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-6xl">
-              ¿Quienes Somos?
+              ¿Quiénes somos?
             </h1>
             <p className="mt-6 text-lg font-thin leading-8 text-gray-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)]">
-              Conoce mas sobre nuestra historia y el equipo de profesionales que conforman la empresa.
+              Conoce más sobre nuestra historia y el equipo de profesionales que conforman la empresa.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <NavLink
                 to="/contact"
-                className="rounded-md bg-global-main-color px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="rounded-md bg-global-main-color px-3.5 py-2.5 text-sm font-semibold text-footer-bg-color shadow-sm hover:bg-global-main-color-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Contacto
               </NavLink>
@@ -88,10 +94,10 @@ export const About = () => {
           <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
             <div className="lg:pr-4">
               <div className="lg:max-w-lg">
-                <p className="text-base font-bold leading-7 text-global-main-color">Global Electric Services S.A de C.V</p>
+                <p className="text-base font-bold leading-7 text-global-main-color">Global Electric Services S.A. de C.V.</p>
                 <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Como empresa</h2>
                 <p className="mt-6 text-xl leading-8 text-gray-700">
-                  Ofrecemos Soluciones Flexibles e Integrales de Ingeniería, Suministro, Construcción,
+                  Ofrecemos soluciones flexibles e integrales de ingeniería, suministro y construcción,
                   incluyendo servicio de mantenimiento en media y baja tensión.
                 </p>
               </div>
@@ -110,7 +116,7 @@ export const About = () => {
             <div className="lg:pr-4">
               <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
                 <p>
-                  Aqui en GES somos un Grupo de Profesionales con más de 30 años de experiencia en el área y liderazgo en el respaldo de energía eléctrica.
+                  Aquí en GES somos un grupo de profesionales con más de 30 años de experiencia en el área y liderazgo en el respaldo de energía eléctrica.
                   Iniciamos operaciones en El Salvador de manera esbelta, hemos experimentado cambios constantes, adaptándonos a los requerimientos de los clientes,
                   a las exigencias del mercado y situaciones globales. Esto nos ha llevado a desarrollar proyectos de gran envergadura a nivel nacional y regional,
                   ejecutándolos en tiempo y presupuesto.
@@ -122,7 +128,7 @@ export const About = () => {
                     <span>
                       <strong className="font-semibold text-gray-900">Flexibles</strong> Porque nos adaptamos al tamaño del proyecto
                       “No hay trabajo pequeño ni trabajo grande”,
-                      y porque también nos adaptamos a las requerimientos del cliente, con soluciones rentables
+                      y porque también nos adaptamos a los requerimientos del cliente, con soluciones rentables
                       siguiendo las normas de construcción locales e internacionales.
                     </span>
                   </li>
@@ -130,7 +136,7 @@ export const About = () => {
                     <FontAwesomeIcon className="mt-1 h-5 w-5 flex-none text-global-main-color" aria-hidden="true" icon={faLock} />
                     <span>
                       <strong className="font-semibold text-gray-900">Integrales</strong> Porque ejecutamos soluciones completas,
-                      incluyendo las mejores practicas
+                      incluyendo las mejores prácticas
                       de ingeniería, tomando en cuenta a nuestros clientes y personal técnico.
                     </span>
                   </li>
