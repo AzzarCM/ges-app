@@ -7,27 +7,33 @@ import { Footer } from '../components/Footer'
 import { Seo } from '../components/Seo'
 import { PAGE_META } from '@/lib/site'
 import { NavLink } from 'react-router-dom'
-import navidad1 from '../assets/img/eventos/navidad1.webp'
+import { useParallax } from '@/lib/useParallax'
+import equipoGes from '../assets/img/eventos/equipo-ges.webp'
 
 export const About = () => {
+  const heroImage = useParallax()
+
   return (
     <div>
       <Seo {...PAGE_META.about} />
-      <div className="relative isolate min-h-[28rem] overflow-hidden px-6 pt-14 sm:min-h-[32rem] lg:px-8">
-        <div className="absolute inset-0 -z-20">
+      <div className="relative isolate flex min-h-[40rem] items-end overflow-hidden px-6 lg:min-h-[48rem] lg:px-8">
+        <div className="absolute inset-0 -z-20 overflow-hidden">
           <img
-            src={navidad1}
-            alt=""
+            ref={heroImage}
+            src={equipoGes}
+            alt="Equipo de Global Electric Services reunido al aire libre"
+            width={1280}
+            height={960}
             fetchPriority="high"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[50%_45%] will-change-transform"
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/45 to-black/60"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent from-45% via-black/65 via-65% to-black/85"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
-          <div className="hidden sm:mb-8 sm:flex sm:justify-center">
+        <div className="relative z-10 mx-auto max-w-2xl pb-12 lg:pb-16">
+          <div className="hidden sm:mb-6 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-100 ring-1 ring-white/25 backdrop-blur-sm hover:ring-white/40">
               Conoce a nuestro equipo{' '}
               <a href="/about/#team" className="font-semibold text-global-main-color">
